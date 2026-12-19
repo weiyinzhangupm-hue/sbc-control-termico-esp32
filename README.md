@@ -4,7 +4,9 @@
 
 ETS de Ingeniería de Sistemas Informáticos · Universidad Politécnica de Madrid · Curso 2026-2027
 
-[Memoria técnica](docs/memoria.pdf) · [Guion de la demostración](docs/guion.md) · [Firmware](firmware/main) · [Panel de ThingsBoard](thingsboard/) · [Registro del ensayo](docs/datos/registro-thingsboard.csv)
+**[Descargar el vídeo de la demostración](https://github.com/weiyinzhangupm-hue/sbc-control-termico-esp32/releases/download/defensa-cit41-09/Defensa-CIT41-09.mp4)** · Español · 3 min 19 s · MP4 · 1080p · 169 MB
+
+[Memoria técnica](docs/memoria.pdf) · [Guion](docs/guion.md) · [Subtítulos](docs/defensa.srt) · [Firmware](firmware/) · [Panel de ThingsBoard](thingsboard/) · [Registro del ensayo](docs/datos/registro-thingsboard.csv)
 
 ## 1. Grupo CIT41-09
 
@@ -27,7 +29,9 @@ Cuando se activa la alarma de temperatura del aire, recibimos un aviso por Teleg
 
 ![Banco con el ESP32 y los relés a la izquierda, bloque con ventilador en el centro y caja de ensayo a la derecha](docs/img/prototipo.jpg)
 
-La bomba sumergible impulsa agua desde el depósito hasta el bloque metálico. El tubo transparente la devuelve al depósito. Una cara del módulo está en contacto con el bloque y la otra intercambia calor con el aire mediante un disipador y un ventilador. En la caja de la derecha situamos el tubo y el SEN62. La sonda sumergida mide el agua y el SEN62 mide el aire por encima de la superficie.
+La bomba sumergible impulsa el agua desde el depósito hasta el bloque metálico. El tubo transparente la devuelve al depósito. Una cara del módulo está en contacto con el bloque y la otra intercambia calor con el aire mediante un disipador y un ventilador.
+
+Para el ensayo colocamos el tubo y el SEN62 en la caja de la derecha, llena de agua hasta la mitad. La sonda sumergida mide la temperatura del agua. El SEN62 registra la temperatura y la humedad del aire por encima de la superficie.
 
 ## 4. Lista de componentes
 
@@ -94,7 +98,7 @@ El relé K2 abre la línea positiva antes de cambiar la polaridad. La placa K3 r
 
 | ESP32 | Dispositivo | Señal |
 |---|---|---|
-| GPIO21 y GPIO22 | SEN62 | SDA y SCL, I²C a 100 kHz, dirección `0x6B` |
+| GPIO21 y GPIO22 | SEN62 | SDA y SCL, I²C a 100 kHz, dirección `0x6B`. Ambas líneas requieren resistencias de subida externas a 3,3 V |
 | GPIO33 | Sonda de agua | Datos 1-Wire con resistencia de subida externa a 3,3 V |
 | GPIO32 | Flotador | Divisor externo de 940 Ω y 1410 Ω. Nivel suficiente con entrada baja |
 | GPIO26 | K1 | Activación de la bomba |
@@ -106,7 +110,7 @@ El esquema recoge las conexiones funcionales. Antes de manipular el montaje hay 
 
 ## 7. Casos de uso y demostración
 
-El vídeo de defensa dura 3 min 19 s. Los tiempos de esta sección siguen el [guion de la demostración](docs/guion.md). En el [CSV](docs/datos/registro-thingsboard.csv), el tiempo se cuenta desde el inicio de la grabación original de ThingsBoard.
+Los primeros 56 segundos del [vídeo de defensa](https://github.com/weiyinzhangupm-hue/sbc-control-termico-esp32/releases/download/defensa-cit41-09/Defensa-CIT41-09.mp4) muestran el recorrido del agua, los sensores y los relés. Los tiempos de esta sección y del [guion](docs/guion.md) corresponden al vídeo de 3 min 19 s. El [CSV](docs/datos/registro-thingsboard.csv) cuenta el tiempo desde el inicio de la grabación original de ThingsBoard, que dura 3 min 30 s.
 
 ### Del aviso al panel del móvil
 
@@ -146,9 +150,9 @@ El procesador permanece despierto para atender el flotador y las órdenes del pa
 
 ![Valores visibles en ThingsBoard y fases del controlador durante tres minutos y medio](docs/img/ensayo.svg)
 
-El registro contiene 93 cambios visibles del panel. Para representar cada magnitud usamos una sola vez cada marca de tiempo de su tarjeta. El aire pasó de 23,11 a 22,70 °C y la humedad relativa osciló entre el 51,0 y el 51,1 %. La tarjeta de agua mostró 23,3 °C en sus 23 actualizaciones distintas. Los huecos indican periodos sin una nueva marca de tiempo.
+El CSV recoge el estado inicial del panel y 92 actualizaciones. Para representar cada magnitud usamos una sola vez cada marca de tiempo de su tarjeta. El aire pasó de 23,11 a 22,70 °C y la humedad relativa osciló entre el 51,0 y el 51,1 %. Las 23 lecturas del agua mostraron 23,3 °C. Los huecos indican periodos sin una nueva marca de tiempo.
 
-Durante la primera parada la bomba siguió en marcha. En cambio, a los 197,0 s de la grabación, el panel pasó directamente de refrigeración a reposo al indicar nivel bajo. A los 203,1 s había recuperado el nivel y seguía detenido.
+En la primera parada, el panel indicó circulación posterior a los 60,7 s y reposo a los 90,2 s. Al accionar el flotador a los 197,0 s, el panel pasó directamente de refrigeración a reposo. A los 203,1 s volvió a indicar nivel suficiente y el equipo siguió detenido.
 
 ## 9. Limitaciones y mejoras
 
@@ -157,9 +161,9 @@ Durante la primera parada la bomba siguió en marcha. En cambio, a los 197,0 s d
 - La tarjeta del agua conserva el último valor válido. En calefacción se comprueba su antigüedad. Para medir el rendimiento térmico convendría registrar también la temperatura de entrada y salida del bloque, el caudal y la potencia eléctrica.
 - La aplicación ocupa 1 030 656 bytes de una partición de 1 MiB. Quedan 17 920 bytes para ampliar el programa con la tabla de particiones actual.
 
-## 10. Material y dedicación
+## 10. Material y organización del trabajo
 
-La lista del apartado 4 recoge las unidades empleadas en el banco de prácticas. El trabajo se dividió en adquisición de datos, montaje hidráulico, conmutación de potencia, integración con ThingsBoard y ensayos.
+Con los componentes del apartado 4 montamos un único circuito para los dos modos de funcionamiento. Para probar la secuencia de los relés sin conectar las cargas, ejecutamos las [pruebas de control y salidas](tests/README.md) en un emulador. En el banco comprobamos el cambio de modo, la parada normal y la respuesta al accionar el flotador.
 
 ## 11. Entorno y reproducción
 

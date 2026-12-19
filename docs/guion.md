@@ -4,7 +4,7 @@
 
 WeiYin Zhang · KuangCheng Wu · Felipe Álvarez Garrote · Borja Yagüe Lozoya
 
-Duración total de 3 min 19 s · [Subtítulos en español](defensa.srt) · [Memoria](memoria.pdf)
+[Descargar el vídeo en español](https://github.com/weiyinzhangupm-hue/sbc-control-termico-esp32/releases/download/defensa-cit41-09/Defensa-CIT41-09.mp4) · 3 min 19 s · [Subtítulos](defensa.srt) · [Memoria](memoria.pdf)
 
 ## 00:00 · Un módulo para dos modos
 
