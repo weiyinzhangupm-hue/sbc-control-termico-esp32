@@ -9,6 +9,16 @@ El archivo [dashboard.json](dashboard.json) contiene seis tarjetas, tres gráfic
 3. Abra el panel en modo edición y revise **Alias de entidad** (*Entity aliases*). Los 14 componentes comparten el alias **ESP32 del circuito**. Su filtro busca un dispositivo por nombre. Si ya tiene un dispositivo con otro nombre o hay varias coincidencias, cambie el filtro a **Entidad única** (*Single entity*) y seleccione su ESP32. Guarde el alias y el panel.
 4. Compruebe que el alias apunta al equipo correcto y que las tarjetas reciben lecturas recientes. Con el ESP32 conectado, pulse **Estado** para consultar el controlador sin poner en marcha la bomba.
 
+## Aviso por Telegram
+
+En ThingsBoard configuramos la alarma en el perfil del dispositivo y el envío del mensaje en una cadena de reglas. Ambos ajustes son independientes de `dashboard.json` y se configuran por separado al instalar el panel en otra cuenta.
+
+1. En el perfil del ESP32, cree una alarma para la temperatura del aire del SEN62 (`temperature`). Actívela si el valor se mantiene **por encima de 22 °C durante 30 s**. Para desactivarla, fije el umbral en **21,9 °C o menos**.
+2. En la cadena de reglas, filtre los eventos de creación de esa alarma para el dispositivo. Configure el bot de Telegram para enviar al chat de destino la lectura que originó el aviso, los umbrales y el enlace al panel.
+3. En el móvil, toque el enlace e inicie sesión en ThingsBoard con una cuenta que tenga acceso al panel y permiso para enviar órdenes al dispositivo. Revise las horas de las lecturas y consulte las gráficas antes de elegir el modo.
+
+Telegram entrega el aviso. La refrigeración solo arranca cuando el usuario pulsa **Iniciar** en ThingsBoard y el ESP32 acepta la orden.
+
 ## Datos y órdenes
 
 Las tres gráficas representan `water_temperature`, `temperature` y `humidity`. Las tarjetas añaden `water_state`, `thermal_mode` y `control_state`.

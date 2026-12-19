@@ -21,7 +21,7 @@ El prototipo utiliza el firmware `0.8.1-gpio19`.
 
 Queríamos enfriar y calentar el agua de un mismo circuito sin cambiar las tuberías. Para pasar de un modo al otro invertimos la polaridad del módulo Peltier. El agua circula siempre en el mismo sentido.
 
-Desde ThingsBoard elegimos el modo y damos la orden de marcha. El ESP32 decide si puede arrancar, secuencia la bomba y el módulo y detiene el equipo si baja el nivel. La [memoria](docs/memoria.pdf) compara la respuesta del equipo ante una parada normal y una por falta de agua.
+Cuando se activa la alarma de temperatura del aire, recibimos un aviso por Telegram con un enlace al panel de ThingsBoard. Desde el móvil podemos consultar las medidas, elegir el modo y dar la orden de marcha. El ESP32 decide si puede arrancar, secuencia la bomba y el módulo y detiene el equipo si baja el nivel. La [memoria](docs/memoria.pdf) compara la respuesta del equipo ante una parada normal y una por falta de agua.
 
 ## 3. Prototipo final
 
@@ -106,15 +106,26 @@ El esquema recoge las conexiones funcionales. Antes de manipular el montaje hay 
 
 ## 7. Casos de uso y demostración
 
-Los tiempos corresponden al [guion del vídeo de defensa](docs/guion.md) de 2 min 39 s. El tiempo del [CSV](docs/datos/registro-thingsboard.csv) se cuenta desde el inicio de la grabación original de ThingsBoard.
+El vídeo de defensa dura 3 min 19 s. Los tiempos de esta sección siguen el [guion de la demostración](docs/guion.md). En el [CSV](docs/datos/registro-thingsboard.csv), el tiempo se cuenta desde el inicio de la grabación original de ThingsBoard.
+
+### Del aviso al panel del móvil
+
+- **00:56–01:07 · Conexión.** En el banco usamos el punto de acceso de un móvil. Podemos configurar el ESP32 para otra red Wi-Fi de 2,4 GHz con acceso a Internet.
+- **01:07–01:21 · Aviso.** Si el SEN62 mide más de 22 °C en el aire durante 30 s, ThingsBoard envía un aviso por Telegram. El mensaje del 18 de diciembre de 2026 a las 18:26 indicaba 22,36 °C. La alarma se desactiva cuando la temperatura baja a 21,9 °C o menos.
+- **01:21–01:29 · Consulta.** Abrimos el enlace del mensaje e iniciamos sesión en ThingsBoard para consultar las medidas y las gráficas. En la captura del móvil, las últimas lecturas de temperatura corresponden al 19 de diciembre a las 00:06.
+- **01:29–01:36 · Mando.** El aviso deja la decisión en manos del usuario. Con el equipo parado, elegimos el modo en el panel y pulsamos **Iniciar**. También podemos consultar el estado o detener el ciclo.
+
+### Funcionamiento del circuito
 
 | Caso | Acción | Respuesta observada | Vídeo |
 |---|---|---|---|
-| CU-01 | Seleccionar refrigeración e iniciar | La bomba arranca antes que el Peltier y el panel indica [refrigerando](docs/img/frio.jpg). | 00:56-01:12 |
-| CU-02 | Pulsar Detener durante la refrigeración | El módulo se desconecta y se inicia la [circulación posterior](docs/img/parada.jpg). | 01:13-01:19 |
-| CU-03 | Esperar al reposo y elegir calefacción | El panel indica [calentando](docs/img/calor.jpg) con el mismo sentido de circulación. | 01:19-01:34 |
-| CU-04 | Comparar el agua y el ambiente | Se ven el montaje, las [tres gráficas](docs/img/panel.jpg) y la evolución de las lecturas a velocidad ×10. | 01:34-02:17 |
-| CU-05 | Accionar el flotador en refrigeración | El nivel pasa a [bajo](docs/img/nivel.jpg) y el estado a detenido. Tras [recuperar el nivel](docs/img/recuperacion.jpg), el equipo espera otra orden. | 02:17-02:31 |
+| CU-01 | Seleccionar refrigeración e iniciar | La bomba arranca antes que el Peltier y el panel indica [refrigerando](docs/img/frio.jpg). | 01:36–01:53 |
+| CU-02 | Pulsar Detener durante la refrigeración | El módulo se desconecta y se inicia la [circulación posterior](docs/img/parada.jpg). | 01:53–01:59 |
+| CU-03 | Esperar al reposo, elegir calefacción y pulsar Iniciar | El panel indica [calentando](docs/img/calor.jpg) con el mismo sentido de circulación. | 01:59–02:14 |
+| CU-04 | Comparar el agua y el ambiente | Se ven el montaje, las [tres gráficas](docs/img/panel.jpg) y la evolución de las lecturas a velocidad ×10. | 02:14–02:57 |
+| CU-05 | Accionar el flotador en refrigeración | El nivel pasa a [bajo](docs/img/nivel.jpg) y el estado a detenido. Tras [recuperar el nivel](docs/img/recuperacion.jpg), el equipo espera otra orden. | 02:57–03:11 |
+
+El cierre del vídeo (03:11–03:19) resume cómo se reparten las tareas entre el panel y el controlador.
 
 ## 8. Evidencias de los retos de la asignatura
 
@@ -123,12 +134,13 @@ Los tiempos corresponden al [guion del vídeo de defensa](docs/guion.md) de 2 mi
 | Sensores | Lectura I²C del SEN62, conversión y CRC de la sonda, filtrado del flotador | [SEN62](firmware/main/main.c) · [Sonda](firmware/main/probe_service.c) · [Nivel](firmware/main/water_level.c) |
 | Actuadores | Secuencia de arranque, parada y cambio de polaridad | [Salidas](firmware/main/relay_output.c) · CU-01 a CU-03 |
 | Plataforma IoT | Wi-Fi en modo estación, telemetría y órdenes RPC bidireccionales | [Cliente MQTT](firmware/main/cloud.c) · [Intérprete RPC](firmware/main/rpc_control.c) |
+| Aviso de temperatura | Alarma del SEN62 en ThingsBoard y mensaje de Telegram con enlace al panel | [Regla de alarma y acceso móvil](thingsboard/README.md#aviso-por-telegram) · 01:07–01:29 |
 | Panel e históricos | Seis tarjetas, cinco botones y tres gráficas | [Configuración del panel](thingsboard/dashboard.json) · CU-04 |
 | Protección local | Nivel bajo, pérdida de conexión, antigüedad de muestras y límite de calefacción | [Tarea de protección](firmware/main/cloud.c) · CU-05 |
 | Configuración de red | Credenciales locales mediante `menuconfig` y almacenamiento en NVS | [Configuración de la conexión](firmware/main/cloud.c#L362-L397) |
 | Pruebas sin placa | 273 comprobaciones de lógica y 460 de salidas simuladas | [Ejecución de las pruebas](tests/) |
 
-El procesador permanece despierto para atender el flotador y las órdenes del panel. La interfaz Wi-Fi usa el ahorro de energía del módem (`WIFI_PS_MIN_MODEM`). Actualizamos el firmware por USB. El proyecto prescinde de punto de acceso propio, Bluetooth, Telegram, OTA y reglas de alarma en la nube.
+El procesador permanece despierto para atender el flotador y las órdenes del panel. La interfaz Wi-Fi usa el ahorro de energía del módem (`WIFI_PS_MIN_MODEM`). Actualizamos el firmware por USB.
 
 ### Resultados del ensayo
 
@@ -169,6 +181,8 @@ idf.py build
 ```
 
 El proyecto fija el destino en `esp32`. Para conectarlo al panel, hay que crear el dispositivo en ThingsBoard, abrir `idf.py menuconfig` y entrar en **LiquidCooling - ThingsBoard**. Allí se introducen el SSID de la red de 2,4 GHz, la contraseña, el token del dispositivo y el servidor MQTT. Al guardar, se repite `idf.py build`.
+
+Para cambiar de red, actualice el SSID y la contraseña en el mismo menú, conserve el token del dispositivo y el servidor MQTT, y vuelva a compilar y programar la placa. Si falta el SSID o el token en la compilación, el ESP32 reutiliza la configuración guardada en NVS, si la hay.
 
 **La configuración de entrega permite activar cargas.** Para verificar las señales en banco hay que desconectar las cargas y seleccionar `LC_DIRECTION_BENCH_ONLY`. Esta opción mantiene bajas las salidas de la bomba y del relé general. La salida de dirección puede cambiar. La calibración `LC_WATER_SAFE_LEVEL=0` corresponde al divisor del apartado 6.
 

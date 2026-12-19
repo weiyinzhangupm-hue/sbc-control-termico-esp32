@@ -75,125 +75,173 @@ la bomba y la alimentación del módulo.
 La placa verde de Pololu invierte la polaridad con el equipo parado.
 
 20
-00:00:56,950 --> 00:01:01,320
-Desde ThingsBoard elegimos refrigeración y pulsamos Iniciar.
+00:00:56,870 --> 00:01:00,270
+En esta prueba, el ESP32 se conecta a Internet
 
 21
-00:01:01,370 --> 00:01:05,340
-La orden llega por wifi a la placa, que comunica su estado al panel.
+00:01:00,320 --> 00:01:02,760
+a través del punto de acceso de un móvil.
 
 22
-00:01:05,390 --> 00:01:07,190
-Primero arranca la bomba.
+00:01:02,980 --> 00:01:06,800
+Si cambiamos de ubicación, podemos configurar otra red wifi.
 
 23
-00:01:07,240 --> 00:01:09,920
-Cinco segundos después se activa el módulo.
+00:01:07,230 --> 00:01:11,560
+Si la temperatura del aire supera los 22 °C durante 30 segundos,
 
 24
-00:01:09,970 --> 00:01:12,250
-En la imagen se ve el tubo de retorno.
+00:01:11,720 --> 00:01:14,350
+ThingsBoard nos envía un aviso por Telegram.
 
 25
-00:01:13,010 --> 00:01:15,520
-Al pulsar Detener, el módulo se apaga
+00:01:14,530 --> 00:01:19,050
+En este mensaje, el sensor registró 22,36 °C.
 
 26
-00:01:15,570 --> 00:01:18,680
-y la bomba sigue funcionando treinta segundos.
+00:01:19,230 --> 00:01:22,880
+Tocamos el enlace del aviso e iniciamos sesión en ThingsBoard.
 
 27
-00:01:19,840 --> 00:01:23,200
-Una vez parado el circuito, elegimos calefacción.
+00:01:23,050 --> 00:01:26,250
+Desde el móvil podemos consultar las temperaturas y la humedad,
 
 28
-00:01:23,250 --> 00:01:24,910
-El agua circula en el mismo sentido,
+00:01:26,380 --> 00:01:28,950
+revisar las gráficas y enviar órdenes.
 
 29
-00:01:24,960 --> 00:01:27,610
-pero ahora el bloque recibe calor.
+00:01:29,140 --> 00:01:31,510
+Con el equipo parado, podemos elegir el modo
 
 30
-00:01:27,660 --> 00:01:30,510
-En este modo, el controlador corta el calentamiento
+00:01:31,560 --> 00:01:33,080
+y arrancar el sistema.
 
 31
-00:01:30,560 --> 00:01:33,200
-al alcanzar los 35 °C.
+00:01:33,190 --> 00:01:36,150
+También podemos detenerlo o consultar su estado.
 
 32
-00:01:34,760 --> 00:01:38,100
-En este segundo montaje colocamos el tubo y el sensor ambiental
+00:01:36,950 --> 00:01:41,320
+Desde ThingsBoard elegimos refrigeración y pulsamos Iniciar.
 
 33
-00:01:38,150 --> 00:01:41,350
-en una caja de plástico llena de agua hasta la mitad.
+00:01:41,370 --> 00:01:45,340
+La orden llega por wifi a la placa, que comunica su estado al panel.
 
 34
-00:01:41,400 --> 00:01:43,930
-El sensor mide la temperatura y la humedad del aire
+00:01:45,390 --> 00:01:47,190
+Primero arranca la bomba.
 
 35
-00:01:43,980 --> 00:01:45,510
-por encima del agua.
+00:01:47,240 --> 00:01:49,920
+Cinco segundos después se activa el módulo.
 
 36
-00:01:46,270 --> 00:01:50,310
-En ThingsBoard, cada gráfica conserva el historial de una magnitud.
+00:01:49,970 --> 00:01:52,250
+En la imagen se ve el tubo de retorno.
 
 37
-00:01:50,360 --> 00:01:53,580
-Veamos ahora tres minutos y medio de la grabación del panel.
+00:01:53,010 --> 00:01:55,520
+Al pulsar Detener, el módulo se apaga
 
 38
-00:01:54,640 --> 00:01:57,820
-En esta reproducción a diez veces la velocidad original,
+00:01:55,570 --> 00:01:58,680
+y la bomba sigue funcionando treinta segundos.
 
 39
-00:01:57,870 --> 00:02:01,000
-cada punto aparece cuando se actualiza su lectura.
+00:01:59,840 --> 00:02:03,200
+Una vez parado el circuito, elegimos calefacción.
 
 40
-00:02:01,050 --> 00:02:04,520
-El panel muestra 23,3 °C para el agua.
+00:02:03,250 --> 00:02:04,910
+El agua circula en el mismo sentido,
 
 41
-00:02:04,570 --> 00:02:07,360
-La humedad ronda el 51 %.
+00:02:04,960 --> 00:02:07,610
+pero ahora el bloque recibe calor.
 
 42
-00:02:07,410 --> 00:02:12,530
-La temperatura del aire baja de 23,11 a 22,70 °C.
+00:02:07,660 --> 00:02:10,510
+En este modo, el controlador corta el calentamiento
 
 43
-00:02:12,580 --> 00:02:15,440
-Es un descenso de cuarenta y una centésimas.
+00:02:10,560 --> 00:02:13,200
+al alcanzar los 35 °C.
 
 44
-00:02:17,600 --> 00:02:19,980
-Volvamos al momento en que accionamos el flotador
+00:02:14,760 --> 00:02:18,100
+En este segundo montaje colocamos el tubo y el sensor ambiental
 
 45
-00:02:20,030 --> 00:02:21,640
-durante la refrigeración.
+00:02:18,150 --> 00:02:21,350
+en una caja de plástico llena de agua hasta la mitad.
 
 46
-00:02:21,690 --> 00:02:24,790
-Al detectar un nivel bajo, el controlador apaga a la vez
+00:02:21,400 --> 00:02:23,930
+El sensor mide la temperatura y la humedad del aire
 
 47
-00:02:24,840 --> 00:02:26,590
-la bomba y el módulo.
+00:02:23,980 --> 00:02:25,510
+por encima del agua.
 
 48
-00:02:26,640 --> 00:02:30,820
-Aunque el nivel se recupere, el equipo espera una nueva orden de arranque.
+00:02:26,270 --> 00:02:30,310
+En ThingsBoard, cada gráfica conserva el historial de una magnitud.
 
 49
-00:02:31,480 --> 00:02:34,030
-Así, la protección actúa en la propia placa
+00:02:30,360 --> 00:02:33,580
+Veamos ahora tres minutos y medio de la grabación del panel.
 
 50
-00:02:34,080 --> 00:02:37,460
+00:02:34,640 --> 00:02:37,820
+En esta reproducción a diez veces la velocidad original,
+
+51
+00:02:37,870 --> 00:02:41,000
+cada punto aparece cuando se actualiza su lectura.
+
+52
+00:02:41,050 --> 00:02:44,520
+El panel muestra 23,3 °C para el agua.
+
+53
+00:02:44,570 --> 00:02:47,360
+La humedad ronda el 51 %.
+
+54
+00:02:47,410 --> 00:02:52,530
+La temperatura del aire baja de 23,11 a 22,70 °C.
+
+55
+00:02:52,580 --> 00:02:55,440
+Es un descenso de cuarenta y una centésimas.
+
+56
+00:02:57,600 --> 00:02:59,980
+Volvamos al momento en que accionamos el flotador
+
+57
+00:03:00,030 --> 00:03:01,640
+durante la refrigeración.
+
+58
+00:03:01,690 --> 00:03:04,790
+Al detectar un nivel bajo, el controlador apaga a la vez
+
+59
+00:03:04,840 --> 00:03:06,590
+la bomba y el módulo.
+
+60
+00:03:06,640 --> 00:03:10,820
+Aunque el nivel se recupere, el equipo espera una nueva orden de arranque.
+
+61
+00:03:11,480 --> 00:03:14,030
+Así, la protección actúa en la propia placa
+
+62
+00:03:14,080 --> 00:03:17,460
 y podemos seguir todo el proceso desde ThingsBoard.
