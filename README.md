@@ -6,7 +6,7 @@ ETS de Ingeniería de Sistemas Informáticos · Universidad Politécnica de Madr
 
 [Memoria técnica](docs/memoria.pdf) · [Guion de la demostración](docs/guion.md) · [Firmware](firmware/main) · [Panel de ThingsBoard](thingsboard/) · [Registro del ensayo](docs/datos/registro-thingsboard.csv)
 
-## 1. Proyecto de grupo
+## 1. Grupo CIT41-09
 
 **SBC · Convocatoria ordinaria · Diciembre de 2026**
 
@@ -142,7 +142,7 @@ Durante la primera parada la bomba siguió en marcha. En cambio, a los 197,0 s d
 
 ## 10. Material y dedicación
 
-La lista del apartado 4 recoge las unidades empleadas en el banco de prácticas. El trabajo se dividió en adquisición de datos, montaje hidráulico, conmutación de potencia, integración con ThingsBoard y ensayos. La documentación disponible no desglosa el gasto real ni las horas por integrante.
+La lista del apartado 4 recoge las unidades empleadas en el banco de prácticas. El trabajo se dividió en adquisición de datos, montaje hidráulico, conmutación de potencia, integración con ThingsBoard y ensayos.
 
 ## 11. Entorno y reproducción
 

@@ -1,6 +1,6 @@
 # Guion de la demostración
 
-**Control térmico del agua con ESP32 y ThingsBoard**
+**Control térmico del agua con ESP32 y ThingsBoard · Grupo CIT41-09**
 
 Duración total de 2 min 39 s · [Subtítulos en español](defensa.srt) · [Memoria](memoria.pdf)
 
