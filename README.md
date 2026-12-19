@@ -10,6 +10,11 @@ ETS de Ingeniería de Sistemas Informáticos · Universidad Politécnica de Madr
 
 **SBC · Convocatoria ordinaria · Diciembre de 2026**
 
+- WeiYin Zhang
+- KuangCheng Wu
+- Felipe Álvarez Garrote
+- Borja Yagüe Lozoya
+
 El prototipo utiliza el firmware `0.8.1-gpio19`.
 
 ## 2. Objetivo del proyecto

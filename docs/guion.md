@@ -2,6 +2,8 @@
 
 **Control térmico del agua con ESP32 y ThingsBoard · Grupo CIT41-09**
 
+WeiYin Zhang · KuangCheng Wu · Felipe Álvarez Garrote · Borja Yagüe Lozoya
+
 Duración total de 2 min 39 s · [Subtítulos en español](defensa.srt) · [Memoria](memoria.pdf)
 
 ## 00:00 · Un módulo para dos modos
