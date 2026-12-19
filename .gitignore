@@ -1,0 +1,28 @@
+# ESP-IDF
+build/
+build-tests/
+managed_components/
+sdkconfig
+sdkconfig.old
+sdkconfig.*.old
+*.bin
+*.elf
+*.map
+*.o
+*.a
+*.log
+
+# Configuración local y credenciales
+.local/
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+.vscode/
+.idea/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="595" viewBox="0 0 1200 595" role="img"><title>Lecturas durante el ensayo</title><defs>
+<marker id="p102d42" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#102d42" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="p155e9b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#155e9b" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="pa84512" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#a84512" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="p007a70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#007a70" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="p425e70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#425e70" d="M0 0L10 5L0 10Z"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="595" rx="0" fill="#f7fafc" stroke="none" stroke-width="0"/>
+<rect x="0" y="0" width="1200" height="62" rx="0" fill="#102d42" stroke="none" stroke-width="0"/>
+<text x="32" y="40" font-family="Consolas, monospace" font-size="21" font-weight="700" text-anchor="start" fill="#96d9f5">registro  [ThingsBoard]</text>
+<text x="1168" y="41" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="end" fill="white">Lecturas durante el ensayo</text>
+<path d="M224.0 111V508" stroke="#dbe7ed" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="224.0" y="539" font-family="Consolas, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#425e70">00:00</text>
+<path d="M357.57 111V508" stroke="#dbe7ed" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="357.57" y="539" font-family="Consolas, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#425e70">00:30</text>
+<path d="M491.14 111V508" stroke="#dbe7ed" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="491.14" y="539" font-family="Consolas, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#425e70">01:00</text>
+<path d="M624.71 111V508" stroke="#dbe7ed" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="624.71" y="539" font-family="Consolas, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#425e70">01:30</text>
+<path d="M758.29 111V508" stroke="#dbe7ed" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="758.29" y="539" font-family="Consolas, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#425e70">02:00</text>
+<path d="M891.86 111V508" stroke="#dbe7ed" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="891.86" y="539" font-family="Consolas, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#425e70">02:30</text>
+<path d="M1025.43 111V508" stroke="#dbe7ed" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="1025.43" y="539" font-family="Consolas, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#425e70">03:00</text>
+<path d="M1159.0 111V508" stroke="#dbe7ed" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="1159.0" y="539" font-family="Consolas, monospace" font-size="17" font-weight="400" text-anchor="middle" fill="#425e70">03:30</text>
+<rect x="254" y="82" width="21" height="15" rx="2" fill="#155e9b" stroke="none" stroke-width="1.5"/>
+<text x="286" y="97" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#425e70">Refrigeración</text>
+<rect x="516" y="82" width="21" height="15" rx="2" fill="#a84512" stroke="none" stroke-width="1.5"/>
+<text x="548" y="97" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#425e70">Calefacción</text>
+<rect x="749" y="82" width="21" height="15" rx="2" fill="#007a70" stroke="none" stroke-width="1.5"/>
+<text x="781" y="97" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#425e70">Solo bomba</text>
+<rect x="976" y="82" width="21" height="15" rx="2" fill="#9bb1bd" stroke="none" stroke-width="1.5"/>
+<text x="1008" y="97" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#425e70">Detenido</text>
+<text x="24" y="167" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#102d42">Agua</text>
+<text x="24" y="197" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#007a70">23,3 °C</text>
+<path d="M224 223H1162" stroke="#c9dbe5" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="211" y="178.5" font-family="Consolas, monospace" font-size="15" font-weight="400" text-anchor="end" fill="#425e70">23,3</text>
+<path d="M224 172.5H1162" stroke="#dae4e9" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<circle cx="224.0" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="229.34" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="253.83" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="280.1" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="386.51" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="642.08" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="670.57" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="688.38" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="707.08" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="733.8" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="756.95" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="779.66" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="813.05" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="876.27" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="898.09" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="929.26" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="949.74" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="972.45" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="997.82" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="1019.64" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="1110.91" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="1133.62" cy="172.5" r="4.4" fill="#007a70"/>
+<circle cx="1157.22" cy="172.5" r="4.4" fill="#007a70"/>
+<text x="24" y="282" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#102d42">Aire</text>
+<text x="24" y="312" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#155e9b">23,11 a 22,70 °C</text>
+<path d="M224 338H1162" stroke="#c9dbe5" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="211" y="261.1" font-family="Consolas, monospace" font-size="15" font-weight="400" text-anchor="end" fill="#425e70">23,10</text>
+<path d="M224 255.1H1162" stroke="#dae4e9" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="211" y="293.5" font-family="Consolas, monospace" font-size="15" font-weight="400" text-anchor="end" fill="#425e70">22,90</text>
+<path d="M224 287.5H1162" stroke="#dae4e9" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="211" y="325.9" font-family="Consolas, monospace" font-size="15" font-weight="400" text-anchor="end" fill="#425e70">22,70</text>
+<path d="M224 319.9H1162" stroke="#dae4e9" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<circle cx="224.0" cy="253.48" r="4.4" fill="#155e9b"/>
+<circle cx="228.01" cy="255.1" r="4.4" fill="#155e9b"/>
+<circle cx="248.49" cy="255.1" r="4.4" fill="#155e9b"/>
+<circle cx="272.53" cy="256.72" r="4.4" fill="#155e9b"/>
+<circle cx="294.79" cy="256.72" r="4.4" fill="#155e9b"/>
+<circle cx="320.62" cy="258.34" r="4.4" fill="#155e9b"/>
+<circle cx="344.21" cy="259.96" r="4.4" fill="#155e9b"/>
+<circle cx="367.81" cy="263.2" r="4.4" fill="#155e9b"/>
+<circle cx="391.85" cy="263.2" r="4.4" fill="#155e9b"/>
+<circle cx="415.01" cy="264.82" r="4.4" fill="#155e9b"/>
+<circle cx="441.72" cy="268.06" r="4.4" fill="#155e9b"/>
+<circle cx="464.87" cy="269.68" r="4.4" fill="#155e9b"/>
+<circle cx="488.03" cy="271.3" r="4.4" fill="#155e9b"/>
+<circle cx="508.95" cy="274.54" r="4.4" fill="#155e9b"/>
+<circle cx="531.66" cy="277.78" r="4.4" fill="#155e9b"/>
+<circle cx="555.7" cy="279.4" r="4.4" fill="#155e9b"/>
+<circle cx="580.64" cy="282.64" r="4.4" fill="#155e9b"/>
+<circle cx="602.9" cy="285.88" r="4.4" fill="#155e9b"/>
+<circle cx="626.94" cy="289.12" r="4.4" fill="#155e9b"/>
+<circle cx="652.32" cy="290.74" r="4.4" fill="#155e9b"/>
+<circle cx="676.36" cy="290.74" r="4.4" fill="#155e9b"/>
+<circle cx="699.51" cy="293.98" r="4.4" fill="#155e9b"/>
+<circle cx="721.33" cy="293.98" r="4.4" fill="#155e9b"/>
+<circle cx="733.8" cy="297.22" r="4.4" fill="#155e9b"/>
+<circle cx="769.42" cy="297.22" r="4.4" fill="#155e9b"/>
+<circle cx="794.35" cy="298.84" r="4.4" fill="#155e9b"/>
+<circle cx="818.84" cy="300.46" r="4.4" fill="#155e9b"/>
+<circle cx="842.44" cy="302.08" r="4.4" fill="#155e9b"/>
+<circle cx="866.48" cy="303.7" r="4.4" fill="#155e9b"/>
+<circle cx="886.51" cy="305.32" r="4.4" fill="#155e9b"/>
+<circle cx="911.89" cy="306.94" r="4.4" fill="#155e9b"/>
+<circle cx="934.6" cy="308.56" r="4.4" fill="#155e9b"/>
+<circle cx="962.2" cy="310.18" r="4.4" fill="#155e9b"/>
+<circle cx="984.91" cy="311.8" r="4.4" fill="#155e9b"/>
+<circle cx="1007.62" cy="311.8" r="4.4" fill="#155e9b"/>
+<circle cx="1029.88" cy="313.42" r="4.4" fill="#155e9b"/>
+<circle cx="1054.81" cy="315.04" r="4.4" fill="#155e9b"/>
+<circle cx="1076.63" cy="316.66" r="4.4" fill="#155e9b"/>
+<circle cx="1101.56" cy="318.28" r="4.4" fill="#155e9b"/>
+<circle cx="1127.39" cy="318.28" r="4.4" fill="#155e9b"/>
+<circle cx="1147.87" cy="319.9" r="4.4" fill="#155e9b"/>
+<text x="24" y="397" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#102d42">Humedad</text>
+<text x="24" y="427" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#a84512">51,0 a 51,1 % HR</text>
+<path d="M224 453H1162" stroke="#c9dbe5" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="211" y="388.25" font-family="Consolas, monospace" font-size="15" font-weight="400" text-anchor="end" fill="#425e70">51,1</text>
+<path d="M224 382.25H1162" stroke="#dae4e9" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="211" y="428.75" font-family="Consolas, monospace" font-size="15" font-weight="400" text-anchor="end" fill="#425e70">51,0</text>
+<path d="M224 422.75H1162" stroke="#dae4e9" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<circle cx="224.0" cy="382.25" r="4.4" fill="#a84512"/>
+<circle cx="228.01" cy="382.25" r="4.4" fill="#a84512"/>
+<circle cx="248.49" cy="382.25" r="4.4" fill="#a84512"/>
+<circle cx="272.98" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="294.79" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="320.17" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="343.77" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="367.81" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="391.85" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="415.01" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="441.72" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="464.87" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="488.03" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="508.95" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="531.66" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="555.7" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="580.64" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="602.9" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="626.94" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="652.32" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="676.36" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="699.51" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="721.33" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="733.8" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="769.42" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="794.35" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="818.84" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="842.44" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="866.48" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="886.51" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="911.89" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="934.6" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="962.2" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="984.91" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="1007.62" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="1029.88" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="1054.81" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="1076.63" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="1101.56" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="1126.94" cy="422.75" r="4.4" fill="#a84512"/>
+<circle cx="1147.87" cy="422.75" r="4.4" fill="#a84512"/>
+<text x="32" y="497" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#102d42">Estado</text>
+<rect x="224.0" y="474" width="3.56" height="33" rx="0" fill="#9bb1bd" stroke="none" stroke-width="1.5"/>
+<rect x="227.56" y="474" width="0.89" height="33" rx="0" fill="#f7fafc" stroke="none" stroke-width="1.5"/>
+<rect x="228.45" y="474" width="9.35" height="33" rx="0" fill="#9bb1bd" stroke="none" stroke-width="1.5"/>
+<rect x="237.8" y="474" width="5.35" height="33" rx="0" fill="#f7fafc" stroke="none" stroke-width="1.5"/>
+<rect x="243.15" y="474" width="35.61" height="33" rx="0" fill="#9bb1bd" stroke="none" stroke-width="1.5"/>
+<rect x="278.76" y="474" width="21.82" height="33" rx="0" fill="#007a70" stroke="none" stroke-width="1.5"/>
+<rect x="300.58" y="474" width="193.68" height="33" rx="0" fill="#155e9b" stroke="none" stroke-width="1.5"/>
+<rect x="494.26" y="474" width="131.34" height="33" rx="0" fill="#007a70" stroke="none" stroke-width="1.5"/>
+<rect x="625.6" y="474" width="61.0" height="33" rx="0" fill="#9bb1bd" stroke="none" stroke-width="1.5"/>
+<rect x="686.6" y="474" width="0.89" height="33" rx="0" fill="#f7fafc" stroke="none" stroke-width="1.5"/>
+<rect x="687.49" y="474" width="33.84" height="33" rx="0" fill="#9bb1bd" stroke="none" stroke-width="1.5"/>
+<rect x="721.33" y="474" width="24.93" height="33" rx="0" fill="#007a70" stroke="none" stroke-width="1.5"/>
+<rect x="746.26" y="474" width="33.4" height="33" rx="0" fill="#a84512" stroke="none" stroke-width="1.5"/>
+<rect x="779.66" y="474" width="143.36" height="33" rx="0" fill="#007a70" stroke="none" stroke-width="1.5"/>
+<rect x="923.02" y="474" width="32.51" height="33" rx="0" fill="#9bb1bd" stroke="none" stroke-width="1.5"/>
+<rect x="955.53" y="474" width="5.78" height="33" rx="0" fill="#f7fafc" stroke="none" stroke-width="1.5"/>
+<rect x="961.31" y="474" width="17.81" height="33" rx="0" fill="#9bb1bd" stroke="none" stroke-width="1.5"/>
+<rect x="979.12" y="474" width="5.35" height="33" rx="0" fill="#f7fafc" stroke="none" stroke-width="1.5"/>
+<rect x="984.47" y="474" width="1.78" height="33" rx="0" fill="#9bb1bd" stroke="none" stroke-width="1.5"/>
+<rect x="986.25" y="474" width="5.79" height="33" rx="0" fill="#f7fafc" stroke="none" stroke-width="1.5"/>
+<rect x="992.04" y="474" width="21.37" height="33" rx="0" fill="#9bb1bd" stroke="none" stroke-width="1.5"/>
+<rect x="1013.41" y="474" width="21.37" height="33" rx="0" fill="#007a70" stroke="none" stroke-width="1.5"/>
+<rect x="1034.78" y="474" width="66.34" height="33" rx="0" fill="#155e9b" stroke="none" stroke-width="1.5"/>
+<rect x="1101.12" y="474" width="56.1" height="33" rx="0" fill="#9bb1bd" stroke="none" stroke-width="1.5"/>
+<text x="600" y="576" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#425e70">Tiempo de grabación  ·  Un punto por marca de tiempo de cada tarjeta  ·  Los cambios de modo se muestran en blanco</text>
+</svg>

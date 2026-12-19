@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="541" viewBox="0 0 1200 541" role="img"><title>Señales y comunicaciones</title><defs>
+<marker id="p102d42" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#102d42" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="p155e9b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#155e9b" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="pa84512" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#a84512" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="p007a70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#007a70" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="p425e70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#425e70" d="M0 0L10 5L0 10Z"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="541" rx="0" fill="#f7fafc" stroke="none" stroke-width="0"/>
+<rect x="0" y="0" width="1200" height="62" rx="0" fill="#102d42" stroke="none" stroke-width="0"/>
+<text x="32" y="40" font-family="Consolas, monospace" font-size="21" font-weight="700" text-anchor="start" fill="#96d9f5">ibd  [Control térmico]</text>
+<text x="1168" y="41" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="end" fill="white">Señales y comunicaciones</text>
+<rect x="445" y="88" width="310" height="78" rx="6" fill="white" stroke="#155e9b" stroke-width="2"/>
+<text x="600.0" y="122.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#155e9b">panel : ThingsBoard</text>
+<text x="600.0" y="151.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#425e70">Wi-Fi · MQTT con TLS</text>
+<path d="M532 166V222" stroke="#155e9b" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#p155e9b)"/>
+<path d="M673 223V167" stroke="#007a70" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#p007a70)"/>
+<text x="512" y="201" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="end" fill="#155e9b">RPC</text>
+<text x="695" y="201" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#007a70">Telemetría</text>
+<rect x="444" y="224" width="312" height="246" rx="5" fill="#e5f4f1" stroke="#007a70" stroke-width="2"/>
+<text x="600" y="294" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#007a70">placa : ESP32</text>
+<text x="600" y="341" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#102d42">Control local</text>
+<text x="600" y="376" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#102d42">Estados · tiempos</text>
+<text x="600" y="406" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#102d42">Protecciones</text>
+<rect x="22" y="201" width="258" height="84" rx="6" fill="white" stroke="#155e9b" stroke-width="2"/>
+<text x="151.0" y="238.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#155e9b">aire : SEN62</text>
+<text x="151.0" y="267.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#425e70">Temperatura y humedad</text>
+<rect x="920" y="201" width="258" height="84" rx="6" fill="white" stroke="#a84512" stroke-width="2"/>
+<text x="1049.0" y="238.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#a84512">relé de bomba</text>
+<text x="1049.0" y="267.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#425e70">Circulación del agua</text>
+<text x="362" y="235" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#155e9b">SDA 21 · SCL 22</text>
+<path d="M280 250H443" stroke="#155e9b" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#p155e9b)"/>
+<text x="838" y="235" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#a84512">GPIO26</text>
+<path d="M756 250H919" stroke="#a84512" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#pa84512)"/>
+<rect x="439" y="245" width="10" height="10" rx="0" fill="white" stroke="#102d42" stroke-width="1.5"/>
+<rect x="751" y="245" width="10" height="10" rx="0" fill="white" stroke="#102d42" stroke-width="1.5"/>
+<rect x="22" y="304" width="258" height="84" rx="6" fill="white" stroke="#155e9b" stroke-width="2"/>
+<text x="151.0" y="341.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#155e9b">agua : sonda</text>
+<text x="151.0" y="370.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#425e70">1-Wire · familia 28h</text>
+<rect x="920" y="304" width="258" height="84" rx="6" fill="white" stroke="#a84512" stroke-width="2"/>
+<text x="1049.0" y="341.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#a84512">relé general</text>
+<text x="1049.0" y="370.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#425e70">Alimentación Peltier</text>
+<text x="362" y="338" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#155e9b">GPIO33</text>
+<path d="M280 353H443" stroke="#155e9b" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#p155e9b)"/>
+<text x="838" y="338" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#a84512">GPIO27</text>
+<path d="M756 353H919" stroke="#a84512" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#pa84512)"/>
+<rect x="439" y="348" width="10" height="10" rx="0" fill="white" stroke="#102d42" stroke-width="1.5"/>
+<rect x="751" y="348" width="10" height="10" rx="0" fill="white" stroke="#102d42" stroke-width="1.5"/>
+<rect x="22" y="407" width="258" height="84" rx="6" fill="white" stroke="#155e9b" stroke-width="2"/>
+<text x="151.0" y="444.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#155e9b">nivel : flotador</text>
+<text x="151.0" y="473.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#425e70">Entrada con divisor</text>
+<rect x="920" y="407" width="258" height="84" rx="6" fill="white" stroke="#a84512" stroke-width="2"/>
+<text x="1049.0" y="444.0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#a84512">inversor : Pololu</text>
+<text x="1049.0" y="473.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#425e70">Dos contactos SPDT</text>
+<text x="362" y="441" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#155e9b">GPIO32</text>
+<path d="M280 456H443" stroke="#155e9b" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#p155e9b)"/>
+<text x="838" y="441" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#a84512">GPIO19</text>
+<path d="M756 456H919" stroke="#a84512" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#pa84512)"/>
+<rect x="439" y="451" width="10" height="10" rx="0" fill="white" stroke="#102d42" stroke-width="1.5"/>
+<rect x="751" y="451" width="10" height="10" rx="0" fill="white" stroke="#102d42" stroke-width="1.5"/>
+<text x="600" y="523" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#425e70">El ventilador recibe 12 V por una rama independiente de los relés.</text>
+</svg>

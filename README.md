@@ -1,0 +1,170 @@
+# Control térmico del agua con ESP32 y ThingsBoard
+
+**Sistemas Basados en Computador · Grado en Ingeniería de Computadores**
+
+ETS de Ingeniería de Sistemas Informáticos · Universidad Politécnica de Madrid · Curso 2026-2027
+
+[Memoria técnica](docs/memoria.pdf) · [Guion de la demostración](docs/guion.md) · [Firmware](firmware/main) · [Panel de ThingsBoard](thingsboard/) · [Registro del ensayo](docs/datos/registro-thingsboard.csv)
+
+## 1. Proyecto de grupo
+
+**SBC · Convocatoria ordinaria · Diciembre de 2026**
+
+El prototipo utiliza el firmware `0.8.1-gpio19`.
+
+## 2. Objetivo del proyecto
+
+Queríamos enfriar y calentar el agua de un mismo circuito sin cambiar las tuberías. Para pasar de un modo al otro invertimos la polaridad del módulo Peltier. El agua circula siempre en el mismo sentido.
+
+Desde ThingsBoard elegimos el modo y damos la orden de marcha. El ESP32 decide si puede arrancar, secuencia la bomba y el módulo y detiene el equipo si baja el nivel. La [memoria](docs/memoria.pdf) compara la respuesta del equipo ante una parada normal y una por falta de agua.
+
+## 3. Prototipo final
+
+![Banco con el ESP32 y los relés a la izquierda, bloque con ventilador en el centro y caja de ensayo a la derecha](docs/img/prototipo.jpg)
+
+La bomba sumergible impulsa agua desde el depósito hasta el bloque metálico. El tubo transparente la devuelve al depósito. Una cara del módulo está en contacto con el bloque y la otra intercambia calor con el aire mediante un disipador y un ventilador. En la caja de la derecha situamos el tubo y el SEN62. La sonda sumergida mide el agua y el SEN62 mide el aire por encima de la superficie.
+
+## 4. Lista de componentes
+
+| Componente | Referencia o tipo | Cantidad | Función |
+|---|---|---:|---|
+| Placa de desarrollo | Espressif ESP32, flash de 4 MB | 1 | Adquisición, control local y Wi-Fi |
+| Sensor ambiental | [Sensirion SEN62](https://sensirion.com/products/catalog/SEN62) | 1 | Temperatura y humedad relativa del aire |
+| Sonda sumergible | 1-Wire, compatible con [DS18B20](https://www.analog.com/en/products/ds18b20.html) | 1 | Temperatura del agua |
+| Interruptor de flotador | Contacto con divisor resistivo | 1 | Detección de nivel bajo |
+| Bomba sumergible | 5 V CC | 1 | Circulación de agua |
+| Módulo termoeléctrico | Peltier, alimentación de 12 V CC | 1 | Transferencia reversible de calor |
+| Bloque metálico, disipador y ventilador | Ventilador de 12 V CC | 1 conjunto | Intercambio térmico con el agua y el aire |
+| Módulos de relé | Mando activo a nivel alto, alimentación de 5 V | 2 | Bomba y corte general del Peltier |
+| Placa de inversión | [Pololu 2485](https://www.pololu.com/product/2485), dos relés SPDT de 5 V | 1 | Inversión de los dos polos del módulo |
+| Banco de prácticas | K&H ETS-7000A | 1 | Alimentación y montaje |
+| Depósito, tubos y caja de plástico | Circuito de retorno y recipiente de ensayo | 1 conjunto | Montaje hidráulico |
+| Placas de pruebas, resistencias y cables | Divisor, polarización y conexiones | 1 conjunto | Adaptación de señales |
+
+## 5. Arquitectura del sistema
+
+### 5.1. Diagrama de definición de bloques
+
+![Bloques del sistema de control térmico](docs/img/sysml-bdd.svg)
+
+### 5.2. Diagrama de bloques internos
+
+![Interfaces de entrada y salida del ESP32 y enlace con ThingsBoard](docs/img/sysml-ibd.svg)
+
+### 5.3. Control del ciclo
+
+![Secuencia desde el reposo hasta la parada normal y condición de nivel bajo](docs/img/estados.svg)
+
+Elegir **Calefacción** o **Refrigeración** cambia la polaridad en reposo. Hace falta pulsar **Iniciar** para que arranque la bomba. Al pulsar **Detener** con el módulo activo, cortamos primero su alimentación y mantenemos el caudal 30 s. Si el nivel baja, la bomba también debe parar para evitar que trabaje en seco.
+
+### 5.4. Parámetros del firmware
+
+| Parámetro | Valor de la entrega | Código |
+|---|---|---|
+| Muestreo de nivel y tarea de protección | 50 ms | [Tarea local](firmware/main/cloud.c#L125-L149) |
+| Confirmación de nivel bajo y recuperación | 0,5 s y 3 s | [Tratamiento del flotador](firmware/main/water_level.h) |
+| Precirculación y circulación posterior | 5 s y 30 s | [Tiempos de control](firmware/main/rpc_control.h) |
+| Tiempo máximo de marcha desde el arranque | 10 min | [Máquina de estados](firmware/main/rpc_control.c#L117-L164) |
+| Corte en calefacción | Agua a 35 °C o más, lectura inválida o antigüedad de 15 s o más | [Protección térmica](firmware/main/rpc_control.c#L102-L116) |
+| Liberación y asentamiento del cambio de modo | 500 ms por fase | [Control de dirección](firmware/main/rpc_control.h) |
+| Intervalo mínimo de protección de las salidas | 250 ms | [Accionamiento de relés](firmware/main/relay_output.c) |
+| Telemetría ambiental | Periodo configurado de 5 s, MQTT con TLS en el puerto 8883 | [Configuración](firmware/main/Kconfig.projbuild) |
+
+## 6. Diseño electrónico y conexiones
+
+### 6.1. Circuito de potencia
+
+![Esquema de la bomba, el relé de corte, los dos contactos de inversión y el ventilador](docs/img/potencia.svg)
+
+El relé K2 abre la línea positiva antes de cambiar la polaridad. La placa K3 recibe una sola señal de mando para los dos relés. Los terminales de salida del Peltier quedan conectados a COM1 y COM2. El ventilador permanece alimentado mientras está disponible la línea de 12 V.
+
+| Contacto | Conexión en el prototipo |
+|---|---|
+| K1, COM y NO | Entrada de 5 V y positivo de la bomba |
+| K2, COM y NO | Entrada de 12 V y salida hacia NC1 y NO2 de K3 |
+| K3, NO1 y NC2 | Retorno de 0 V de la fuente de 12 V |
+| K3, COM1 y COM2 | Conductor negro y conductor rojo del Peltier, respectivamente |
+
+### 6.2. Asignación de pines
+
+| ESP32 | Dispositivo | Señal |
+|---|---|---|
+| GPIO21 y GPIO22 | SEN62 | SDA y SCL, I²C a 100 kHz, dirección `0x6B` |
+| GPIO33 | Sonda de agua | Datos 1-Wire con resistencia de subida externa a 3,3 V |
+| GPIO32 | Flotador | Divisor externo de 940 Ω y 1410 Ω. Nivel suficiente con entrada baja |
+| GPIO26 | K1 | Activación de la bomba |
+| GPIO27 | K2 | Habilitación general del Peltier |
+| GPIO19 | K3 | Nivel bajo para refrigeración y alto para calefacción en este montaje |
+| USB, 3V3 y GND | Placa y sensores | Alimentación de la placa por USB y referencia común del control |
+
+El esquema recoge las conexiones funcionales. Antes de manipular el montaje hay que desconectar el USB y las fuentes de las cargas. La corriente de potencia debe circular por conductores y bornes adecuados. La entrada GPIO32 recibe la salida del divisor, nunca los 5 V directamente.
+
+## 7. Casos de uso y demostración
+
+Los tiempos corresponden al [guion del vídeo de defensa](docs/guion.md) de 2 min 39 s. El tiempo del [CSV](docs/datos/registro-thingsboard.csv) se cuenta desde el inicio de la grabación original de ThingsBoard.
+
+| Caso | Acción | Respuesta observada | Vídeo |
+|---|---|---|---|
+| CU-01 | Seleccionar refrigeración e iniciar | La bomba arranca antes que el Peltier y el panel indica [refrigerando](docs/img/frio.jpg). | 00:56-01:12 |
+| CU-02 | Pulsar Detener durante la refrigeración | El módulo se desconecta y se inicia la [circulación posterior](docs/img/parada.jpg). | 01:13-01:19 |
+| CU-03 | Esperar al reposo y elegir calefacción | El panel indica [calentando](docs/img/calor.jpg) con el mismo sentido de circulación. | 01:19-01:34 |
+| CU-04 | Comparar el agua y el ambiente | Se ven el montaje, las [tres gráficas](docs/img/panel.jpg) y la evolución de las lecturas a velocidad ×10. | 01:34-02:17 |
+| CU-05 | Accionar el flotador en refrigeración | El nivel pasa a [bajo](docs/img/nivel.jpg) y el estado a detenido. Tras [recuperar el nivel](docs/img/recuperacion.jpg), el equipo espera otra orden. | 02:17-02:31 |
+
+## 8. Evidencias de los retos de la asignatura
+
+| Función | Implementación | Evidencia |
+|---|---|---|
+| Sensores | Lectura I²C del SEN62, conversión y CRC de la sonda, filtrado del flotador | [SEN62](firmware/main/main.c) · [Sonda](firmware/main/probe_service.c) · [Nivel](firmware/main/water_level.c) |
+| Actuadores | Secuencia de arranque, parada y cambio de polaridad | [Salidas](firmware/main/relay_output.c) · CU-01 a CU-03 |
+| Plataforma IoT | Wi-Fi en modo estación, telemetría y órdenes RPC bidireccionales | [Cliente MQTT](firmware/main/cloud.c) · [Intérprete RPC](firmware/main/rpc_control.c) |
+| Panel e históricos | Seis tarjetas, cinco botones y tres gráficas | [Configuración del panel](thingsboard/dashboard.json) · CU-04 |
+| Protección local | Nivel bajo, pérdida de conexión, antigüedad de muestras y límite de calefacción | [Tarea de protección](firmware/main/cloud.c) · CU-05 |
+| Configuración de red | Credenciales locales mediante `menuconfig` y almacenamiento en NVS | [Configuración de la conexión](firmware/main/cloud.c#L362-L397) |
+| Pruebas sin placa | 273 comprobaciones de lógica y 460 de salidas simuladas | [Ejecución de las pruebas](tests/) |
+
+El procesador permanece despierto para atender el flotador y las órdenes del panel. La interfaz Wi-Fi usa el ahorro de energía del módem (`WIFI_PS_MIN_MODEM`). Actualizamos el firmware por USB. El proyecto prescinde de punto de acceso propio, Bluetooth, Telegram, OTA y reglas de alarma en la nube.
+
+### Resultados del ensayo
+
+![Valores visibles en ThingsBoard y fases del controlador durante tres minutos y medio](docs/img/ensayo.svg)
+
+El registro contiene 93 cambios visibles del panel. Para representar cada magnitud usamos una sola vez cada marca de tiempo de su tarjeta. El aire pasó de 23,11 a 22,70 °C y la humedad relativa osciló entre el 51,0 y el 51,1 %. La tarjeta de agua mostró 23,3 °C en sus 23 actualizaciones distintas. Los huecos indican periodos sin una nueva marca de tiempo.
+
+Durante la primera parada la bomba siguió en marcha. En cambio, a los 197,0 s de la grabación, el panel pasó directamente de refrigeración a reposo al indicar nivel bajo. A los 203,1 s había recuperado el nivel y seguía detenido.
+
+## 9. Limitaciones y mejoras
+
+- El flotador detecta nivel. Un tubo obstruido puede dejar el depósito lleno y el circuito sin caudal. Un caudalímetro permitiría comprobar la circulación antes de alimentar el Peltier.
+- El flotador abierto corresponde a nivel suficiente. Un cable roto puede producir la misma entrada. Una línea supervisada permitiría distinguir ambos casos.
+- La tarjeta del agua conserva el último valor válido. En calefacción se comprueba su antigüedad. Para medir el rendimiento térmico convendría registrar también la temperatura de entrada y salida del bloque, el caudal y la potencia eléctrica.
+- La aplicación ocupa 1 030 656 bytes de una partición de 1 MiB. Quedan 17 920 bytes para ampliar el programa con la tabla de particiones actual.
+
+## 10. Material y dedicación
+
+La lista del apartado 4 recoge las unidades empleadas en el banco de prácticas. El trabajo se dividió en adquisición de datos, montaje hidráulico, conmutación de potencia, integración con ThingsBoard y ensayos. La documentación disponible no desglosa el gasto real ni las horas por integrante.
+
+## 11. Entorno y reproducción
+
+| Herramienta | Versión o referencia |
+|---|---|
+| ESP-IDF | 5.5.5 para `esp32`, con FreeRTOS, ESP-MQTT, NVS, mbedTLS y cJSON del SDK |
+| Compilador | Xtensa ESP GCC 14.2.0 |
+| Construcción | Python 3.11, CMake 3.30.2 y Ninja 1.12.1 |
+| SEN62 | [Controlador de Sensirion](firmware/main/vendor/PROVENANCE.txt) incluido con su [licencia BSD de tres cláusulas](firmware/main/vendor/LICENSE) |
+| Pruebas en emulación | Unicorn 2.1.4 y pyelftools 0.32 |
+
+### Compilar y configurar
+
+Para compilar, activamos el entorno de ESP-IDF y ejecutamos estos comandos desde la raíz del repositorio.
+
+```sh
+cd firmware
+idf.py build
+```
+
+El proyecto fija el destino en `esp32`. Para conectarlo al panel, hay que crear el dispositivo en ThingsBoard, abrir `idf.py menuconfig` y entrar en **LiquidCooling - ThingsBoard**. Allí se introducen el SSID de la red de 2,4 GHz, la contraseña, el token del dispositivo y el servidor MQTT. Al guardar, se repite `idf.py build`.
+
+**La configuración de entrega permite activar cargas.** Para verificar las señales en banco hay que desconectar las cargas y seleccionar `LC_DIRECTION_BENCH_ONLY`. Esta opción mantiene bajas las salidas de la bomba y del relé general. La salida de dirección puede cambiar. La calibración `LC_WATER_SAFE_LEVEL=0` corresponde al divisor del apartado 6.
+
+La programación por USB se hace desde `firmware` con `idf.py -p PUERTO flash monitor`, sustituyendo `PUERTO` por el puerto serie de la placa. Los datos de conexión quedan guardados en NVS. En una placa nueva sin credenciales se pueden observar los sensores por el puerto serie. La [guía del panel](thingsboard/README.md) explica cómo importar el JSON y asociarlo al dispositivo. Las [pruebas locales](tests/README.md) se ejecutan sin conectar la placa.

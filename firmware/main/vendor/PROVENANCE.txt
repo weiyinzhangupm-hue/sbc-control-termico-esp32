@@ -1,0 +1,4 @@
+Source: https://github.com/Sensirion/embedded-i2c-sen62
+Commit: f650254dc99691d4637ebac843d95ed424bbaa5c
+License: BSD-3-Clause (see LICENSE)
+Vendor source copied unchanged; ESP-IDF HAL is ../sen62_hal.c

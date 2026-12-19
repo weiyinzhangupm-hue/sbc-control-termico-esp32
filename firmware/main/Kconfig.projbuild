@@ -1,0 +1,41 @@
+menu "LiquidCooling - ThingsBoard"
+    config LC_DIRECTION_BENCH_ONLY
+        bool "Direction commissioning only (force pump and TEC master LOW)"
+        default y
+        help
+            Switch only the two direction relays. Keep all contact terminals
+            disconnected while checking the control side. Load commissioning
+            requires a separate build after hardware and polarity checks.
+    config LC_WATER_SAFE_LEVEL
+        int "GPIO32 level with sufficient water (-1 = NOT calibrated)"
+        range -1 1
+        default -1
+        help
+            This candidate requires the external 5 V float divider.
+            Both internal pulls are disabled; the external lower arm is 1410 ohms.
+            Measured: sufficient water opens the float, GPIO low (0);
+            low water closes it, divider output about 3 V, GPIO high (1).
+            Configure 0 only after verifying this wiring and polarity.
+            Default -1 blocks all starts. This is NOT a protection bypass.
+            A broken float wire or missing divider power can look like
+            sufficient water; this circuit does not diagnose either fault.
+    config LC_WIFI_SSID
+        string "Wi-Fi SSID (2.4 GHz)"
+        default ""
+    config LC_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+    config LC_TB_TOKEN
+        string "ThingsBoard device access token"
+        default ""
+    config LC_MQTT_HOST
+        string "MQTT hostname"
+        default "mqtt.eu.thingsboard.cloud"
+    config LC_NTP_SERVER
+        string "NTP server"
+        default "pool.ntp.org"
+    config LC_UPLOAD_PERIOD_MS
+        int "Telemetry period (ms)"
+        range 5000 60000
+        default 5000
+endmenu

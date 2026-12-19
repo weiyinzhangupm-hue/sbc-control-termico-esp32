@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="453" viewBox="0 0 1200 453" role="img"><title>Secuencia de funcionamiento</title><defs>
+<marker id="p102d42" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#102d42" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="p155e9b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#155e9b" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="pa84512" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#a84512" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="p007a70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#007a70" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="p425e70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#425e70" d="M0 0L10 5L0 10Z"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="453" rx="0" fill="#f7fafc" stroke="none" stroke-width="0"/>
+<rect x="0" y="0" width="1200" height="62" rx="0" fill="#102d42" stroke="none" stroke-width="0"/>
+<text x="32" y="40" font-family="Consolas, monospace" font-size="21" font-weight="700" text-anchor="start" fill="#96d9f5">stm  [Control]</text>
+<text x="1168" y="41" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="end" fill="white">Secuencia de funcionamiento</text>
+<rect x="33" y="118" width="215" height="95" rx="6" fill="white" stroke="#102d42" stroke-width="2"/>
+<text x="140.5" y="160.5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#102d42">Detenido</text>
+<text x="140.5" y="189.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#425e70">Bomba y TEC a 0</text>
+<rect x="340" y="118" width="216" height="95" rx="6" fill="white" stroke="#155e9b" stroke-width="2"/>
+<text x="448.0" y="160.5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#155e9b">Precirculación</text>
+<text x="448.0" y="189.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#425e70">Solo bomba</text>
+<rect x="657" y="118" width="209" height="95" rx="6" fill="white" stroke="#a84512" stroke-width="2"/>
+<text x="761.5" y="160.5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#a84512">Modo activo</text>
+<text x="761.5" y="189.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#425e70">Bomba y TEC</text>
+<rect x="960" y="118" width="209" height="95" rx="6" fill="white" stroke="#007a70" stroke-width="2"/>
+<text x="1064.5" y="160.5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#007a70">Poscirculación</text>
+<text x="1064.5" y="189.5" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#425e70">Solo bomba</text>
+<path d="M248 168H339" stroke="#425e70" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#p425e70)"/>
+<text x="294.0" y="150" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#425e70">Iniciar</text>
+<path d="M556 168H656" stroke="#425e70" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#p425e70)"/>
+<text x="606.5" y="150" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#425e70">5 s</text>
+<path d="M866 168H959" stroke="#425e70" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#p425e70)"/>
+<text x="913.0" y="150" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#425e70">Detener</text>
+<path d="M1065 214V259H140V215" stroke="#007a70" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#p007a70)"/>
+<rect x="450" y="242" width="300" height="32" rx="4" fill="#f7fafc" stroke="none" stroke-width="1.5"/>
+<text x="600" y="266" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#007a70">30 s después del corte</text>
+<path d="M77 118V88H203V117" stroke="#155e9b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#p155e9b)"/>
+<text x="218" y="96" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#155e9b">Selección de modo en reposo</text>
+<rect x="34" y="303" width="1132" height="114" rx="6" fill="#fff5ed" stroke="#eac3ae" stroke-width="1.5"/>
+<text x="58" y="338" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#a84512">Parada por nivel bajo</text>
+<text x="58" y="371" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#102d42">Desde cualquier fase, el controlador desconecta la bomba y el módulo al confirmar el nivel bajo.</text>
+<text x="58" y="400" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#102d42">Recuperar el nivel habilita un nuevo arranque manual. El ciclo anterior no se reanuda.</text>
+</svg>

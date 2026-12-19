@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img"><title>Bomba, cambio de polaridad y ventilación</title><defs>
+<marker id="p102d42" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#102d42" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="p155e9b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#155e9b" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="pa84512" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#a84512" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="p007a70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#007a70" d="M0 0L10 5L0 10Z"/></marker>
+<marker id="p425e70" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#425e70" d="M0 0L10 5L0 10Z"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="650" rx="0" fill="#f7fafc" stroke="none" stroke-width="0"/>
+<rect x="0" y="0" width="1200" height="62" rx="0" fill="#102d42" stroke="none" stroke-width="0"/>
+<text x="32" y="40" font-family="Consolas, monospace" font-size="21" font-weight="700" text-anchor="start" fill="#96d9f5">esquema  [Potencia]</text>
+<text x="1168" y="41" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="end" fill="white">Bomba, cambio de polaridad y ventilación</text>
+<text x="35" y="130" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#155e9b">+5 V</text>
+<path d="M119 123H225 M225 123l85 -27 M315 123H459" stroke="#155e9b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<circle cx="225" cy="123" r="6" fill="#155e9b"/>
+<circle cx="315" cy="123" r="6" fill="#155e9b"/>
+<text x="267" y="84" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#155e9b">K1  ·  GPIO26</text>
+<text x="218" y="152" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#102d42">COM</text>
+<text x="318" y="152" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#102d42">NO</text>
+<path d="M459 123H475M766 123H1092" stroke="#425e70" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<rect x="475" y="93" width="291" height="60" rx="4" fill="#fff" stroke="#155e9b" stroke-width="1.5"/>
+<text x="620" y="131" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#102d42">Bomba sumergible</text>
+<text x="1103" y="131" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#425e70">0 V</text>
+<text x="35" y="271" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#a84512">+12 V</text>
+<path d="M119 264H225 M225 264l85 -27 M315 264H459" stroke="#a84512" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<circle cx="225" cy="264" r="6" fill="#a84512"/>
+<circle cx="315" cy="264" r="6" fill="#a84512"/>
+<text x="267" y="225" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#a84512">K2  ·  GPIO27</text>
+<text x="218" y="293" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#102d42">COM</text>
+<text x="318" y="293" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#102d42">NO</text>
+<text x="35" y="565" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#a84512">+12 V</text>
+<path d="M119 558H475" stroke="#a84512" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<path d="M459 558H475M766 558H1092" stroke="#425e70" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<rect x="475" y="528" width="291" height="60" rx="4" fill="#fff" stroke="#a84512" stroke-width="1.5"/>
+<text x="620" y="566" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#102d42">Ventilador</text>
+<text x="1103" y="566" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#425e70">0 V</text>
+<path d="M25 181H1175M25 496H1175" stroke="#b9cdd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="30" y="346" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#007a70">K3  ·  GPIO19</text>
+<text x="30" y="379" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#102d42">Pololu de dos canales</text>
+<text x="30" y="410" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#425e70">Una señal para ambos relés</text>
+<rect x="510" y="201" width="323" height="270" rx="7" fill="white" stroke="#007a70" stroke-width="2"/>
+<text x="672" y="228" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#007a70">K3 · posición de reposo</text>
+<path d="M459 264H565 M459 264V444H565" stroke="#a84512" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<circle cx="459" cy="264" r="5" fill="#a84512"/>
+<path d="M337 310H449Q459 292 469 310H565 M395 310V398H449Q459 380 469 398H565" stroke="#425e70" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<circle cx="395" cy="310" r="5" fill="#425e70"/>
+<text x="325" y="317" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" text-anchor="end" fill="#425e70">0 V</text>
+<circle cx="565" cy="264" r="6" fill="#a84512"/>
+<text x="580" y="270" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#a84512">NC1</text>
+<circle cx="565" cy="310" r="6" fill="#425e70"/>
+<text x="580" y="316" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#425e70">NO1</text>
+<circle cx="565" cy="398" r="6" fill="#425e70"/>
+<text x="580" y="404" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#425e70">NC2</text>
+<circle cx="565" cy="444" r="6" fill="#a84512"/>
+<text x="580" y="450" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#a84512">NO2</text>
+<path d="M628 264H650L723 287H960" stroke="#a84512" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<circle cx="650" cy="264" r="5" fill="#a84512"/>
+<circle cx="723" cy="287" r="6" fill="#a84512"/>
+<text x="769" y="275" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#a84512">COM1</text>
+<circle cx="650" cy="310" r="5" fill="#425e70"/>
+<path d="M628 310H650" stroke="#425e70" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<path d="M628 398H650L723 421H960" stroke="#425e70" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<circle cx="650" cy="398" r="5" fill="#425e70"/>
+<circle cx="723" cy="421" r="6" fill="#425e70"/>
+<text x="769" y="409" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#425e70">COM2</text>
+<circle cx="650" cy="444" r="5" fill="#a84512"/>
+<path d="M628 444H650" stroke="#a84512" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="893" y="272" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#425e70">negro</text>
+<text x="893" y="406" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#425e70">rojo</text>
+<rect x="960" y="249" width="203" height="210" rx="6" fill="#edf4fa" stroke="#155e9b" stroke-width="2"/>
+<text x="1061" y="329" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#155e9b">Módulo</text>
+<text x="1061" y="360" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#155e9b">Peltier</text>
+<text x="1061" y="394" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#102d42">12 V</text>
+<text x="600" y="627" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#425e70">K1 y K2 se dibujan abiertos. K3 invierte los dos polos cuando K2 ya ha cortado la alimentación.</text>
+</svg>
