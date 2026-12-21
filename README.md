@@ -6,7 +6,7 @@ ETS de Ingeniería de Sistemas Informáticos · Universidad Politécnica de Madr
 
 **[Descargar el vídeo de la demostración](https://github.com/weiyinzhangupm-hue/sbc-control-termico-esp32/releases/download/defensa-cit41-09/Defensa-CIT41-09.mp4)** · Español · 3 min 19 s · MP4 · 1080p · 169 MB
 
-[Memoria técnica](docs/memoria.pdf) · [Guion](docs/guion.md) · [Subtítulos](docs/defensa.srt) · [Firmware](firmware/) · [Panel de ThingsBoard](thingsboard/) · [Registro del ensayo](docs/datos/registro-thingsboard.csv)
+[Memoria técnica](docs/memoria.pdf) · [Esquema eléctrico](docs/esquema-electrico.pdf) · [Guion](docs/guion.md) · [Subtítulos](docs/defensa.srt) · [Firmware](firmware/) · [Panel de ThingsBoard](thingsboard/) · [Registro del ensayo](docs/datos/registro-thingsboard.csv)
 
 ## 1. Grupo CIT41-09
 
@@ -81,11 +81,17 @@ Elegir **Calefacción** o **Refrigeración** cambia la polaridad en reposo. Hace
 
 ## 6. Diseño electrónico y conexiones
 
+El esquema muestra el equipo en reposo, con los relés sin excitar. En la parte superior se pueden seguir las señales desde los sensores hasta el ESP32 y desde sus salidas hasta los relés. En la parte inferior se ven los circuitos de 5 V de la bomba y de 12 V del Peltier y el ventilador. Las líneas en gris claro indican las ramas desconectadas del positivo.
+
+[![Esquema eléctrico del prototipo con los sensores, el ESP32, los relés y las cargas](docs/img/esquema-electrico.png)](docs/esquema-electrico.pdf)
+
+**Esquema completo · Rev. 1** · [PDF en A3](docs/esquema-electrico.pdf) · [SVG vectorial](docs/img/esquema-electrico.svg) · [PNG de alta resolución](docs/img/esquema-electrico.png)
+
 ### 6.1. Circuito de potencia
 
 ![Esquema de la bomba, el relé de corte, los dos contactos de inversión y el ventilador](docs/img/potencia.svg)
 
-El relé K2 abre la línea positiva antes de cambiar la polaridad. La placa K3 recibe una sola señal de mando para los dos relés. Los terminales de salida del Peltier quedan conectados a COM1 y COM2. El ventilador permanece alimentado mientras está disponible la línea de 12 V.
+K1 controla la bomba y K2 corta el positivo de 12 V del Peltier. Para cambiar de modo, el controlador mantiene abierto el contacto COM–NO de K2 mientras conmuta los dos relés de K3. Ambos reciben la misma señal de GPIO19 en EN1 y EN2. El ventilador permanece alimentado mientras haya 12 V, incluso con el Peltier parado.
 
 | Contacto | Conexión en el prototipo |
 |---|---|
@@ -94,19 +100,23 @@ El relé K2 abre la línea positiva antes de cambiar la polaridad. La placa K3 r
 | K3, NO1 y NC2 | Retorno de 0 V de la fuente de 12 V |
 | K3, COM1 y COM2 | Conductor negro y conductor rojo del Peltier, respectivamente |
 
+Con K2 activado, GPIO19 a nivel bajo aplica +12 V al cable negro y 0 V al rojo. En nuestro montaje, esa polaridad enfría el agua. Con GPIO19 a nivel alto se invierte la polaridad y se calienta el agua.
+
 ### 6.2. Asignación de pines
 
 | ESP32 | Dispositivo | Señal |
 |---|---|---|
-| GPIO21 y GPIO22 | SEN62 | SDA y SCL, I²C a 100 kHz, dirección `0x6B`. Ambas líneas requieren resistencias de subida externas a 3,3 V |
-| GPIO33 | Sonda de agua | Datos 1-Wire con resistencia de subida externa a 3,3 V |
-| GPIO32 | Flotador | Divisor externo de 940 Ω y 1410 Ω. Nivel suficiente con entrada baja |
-| GPIO26 | K1 | Activación de la bomba |
-| GPIO27 | K2 | Habilitación general del Peltier |
+| GPIO21 y GPIO22 | SEN62 | SDA y SCL, I²C a 100 kHz, dirección `0x6B`. R1 y R2 de 4,7 kΩ a 3,3 V |
+| GPIO33 | Sonda de agua | Datos 1-Wire. R4 de 4,7 kΩ a 3,3 V en el lado de la sonda y R5 de 470 Ω en serie con GPIO33 |
+| GPIO32 | Flotador S1 | R6 de 940 Ω y R7 de 1410 Ω forman el divisor. Con agua suficiente, S1 se abre y la entrada queda a 0 V. Con nivel bajo, S1 se cierra y la entrada sube a unos 3 V |
+| GPIO26 | K1 | Mando de la bomba, activo a nivel alto. R8 de 4,7 kΩ a masa |
+| GPIO27 | K2 | Habilitación del Peltier, activa a nivel alto. R9 de 4,7 kΩ a masa |
 | GPIO19 | K3 | Nivel bajo para refrigeración y alto para calefacción en este montaje |
 | USB, 3V3 y GND | Placa y sensores | Alimentación de la placa por USB y referencia común del control |
 
-El esquema recoge las conexiones funcionales. Antes de manipular el montaje hay que desconectar el USB y las fuentes de las cargas. La corriente de potencia debe circular por conductores y bornes adecuados. La entrada GPIO32 recibe la salida del divisor, nunca los 5 V directamente.
+En el prototipo, R3 de 470 Ω va en serie con la alimentación de la sonda. Si por R3 circulara 1 mA, la tensión en la sonda bajaría de 3,3 V a 2,83 V. Ese valor calculado queda por debajo de los 3,0 V que exige como mínimo la [ficha del DS18B20](https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf#page=2).
+
+La placa se alimenta por USB y comparte masa con el banco. Los retornos de la bomba, el Peltier y el ventilador van directamente al banco. Antes de manipular el montaje hay que desconectar el USB y las fuentes de las cargas. La corriente de potencia debe circular por conductores y bornes adecuados. La entrada GPIO32 recibe la salida del divisor, nunca los 5 V directamente.
 
 ## 7. Casos de uso y demostración
 

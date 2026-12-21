@@ -1,0 +1,393 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1697" viewBox="0 0 2400 1697" font-family="Segoe UI,Microsoft YaHei,Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="st sd" xml:lang="es"><title id="st">Esquema eléctrico del control térmico del agua</title><desc id="sd">Sensores y mando del ESP32 en la parte superior. Bomba, ventilador e inversión de polaridad en la parte inferior.</desc>
+<rect x="0" y="0" width="2400" height="1697" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<g id="sheet-title">
+<rect x="0" y="0" width="2400" height="12" rx="0" fill="#102f47" stroke="none" stroke-width="0"/>
+<text x="62" y="59" font-size="24" font-weight="730" text-anchor="start" fill="#1259b4" >CIT41-09     /     UPM     /     SBC</text>
+<text x="62" y="125" font-size="49" font-weight="720" text-anchor="start" fill="#102f47" >Control térmico del agua con ESP32</text>
+<text x="2337" y="58" font-size="21" font-weight="650" text-anchor="end" fill="#425e73" >ESQUEMA ELÉCTRICO    •    0.8.1-gpio19    /    be1e472    /    Rev. 1</text>
+<path d="M1240 111L1284 111" fill="none" stroke="#00786e" stroke-width="5" />
+<text x="1300" y="119" font-size="23" font-weight="700" text-anchor="start" fill="#00786e" >Señal</text>
+<path d="M1440 111L1484 111" fill="none" stroke="#744ab0" stroke-width="5" />
+<text x="1500" y="119" font-size="23" font-weight="700" text-anchor="start" fill="#744ab0" >3V3</text>
+<path d="M1600 111L1644 111" fill="none" stroke="#1259b4" stroke-width="5" />
+<text x="1660" y="119" font-size="23" font-weight="700" text-anchor="start" fill="#1259b4" >+5 V</text>
+<path d="M1770 111L1814 111" fill="none" stroke="#be451a" stroke-width="5" />
+<text x="1830" y="119" font-size="23" font-weight="700" text-anchor="start" fill="#be451a" >+12 V</text>
+<path d="M1960 111L2004 111" fill="none" stroke="#475966" stroke-width="5" />
+<text x="2020" y="119" font-size="23" font-weight="700" text-anchor="start" fill="#475966" >GND</text>
+<path d="M2138 111L2182 111" fill="none" stroke="#102f47" stroke-width="3" />
+<circle cx="2160" cy="111" r="6" fill="#102f47" stroke="#102f47" stroke-width="0"/>
+<text x="2195" y="119" font-size="23" font-weight="600" text-anchor="start" fill="#102f47" >Unión</text>
+<path d="M62 160L2338 160" fill="none" stroke="#102f47" stroke-width="2.7" />
+</g>
+<text x="62" y="205" font-size="22" font-weight="750" text-anchor="start" fill="#1259b4" >01</text>
+<text x="117" y="205" font-size="28" font-weight="720" text-anchor="start" fill="#102f47" >Sensores y entradas</text>
+<text x="1020" y="205" font-size="22" font-weight="750" text-anchor="start" fill="#1259b4" >02</text>
+<text x="1075" y="205" font-size="28" font-weight="720" text-anchor="start" fill="#102f47" >Controlador</text>
+<text x="1470" y="205" font-size="22" font-weight="750" text-anchor="start" fill="#1259b4" >03</text>
+<text x="1525" y="205" font-size="28" font-weight="720" text-anchor="start" fill="#102f47" >Mando de los relés</text>
+<path d="M62 226L957 226" fill="none" stroke="#bed0db" stroke-width="1.8" />
+<path d="M1020 226L1410 226" fill="none" stroke="#bed0db" stroke-width="1.8" />
+<path d="M1470 226L2338 226" fill="none" stroke="#bed0db" stroke-width="1.8" />
+<g id="U1-SEN62">
+<rect x="66" y="282" width="390" height="215" rx="7" fill="#f5f9fc" stroke="#102f47" stroke-width="2.7"/>
+<rect x="67.6" y="284" width="7" height="211" rx="0" fill="#00786e" stroke="none" stroke-width="0"/>
+<text x="90" y="325" font-size="28" font-weight="700" text-anchor="start" fill="#102f47" >U1   SEN62</text>
+<text x="90" y="369" font-size="23" font-weight="600" text-anchor="start" fill="#425e73" >T y HR del aire</text>
+<text x="90" y="409" font-size="22" font-weight="650" text-anchor="start" fill="#00786e" >I²C   ·   0x6B</text>
+<text x="90" y="462" font-size="20" font-weight="550" text-anchor="start" fill="#425e73" >5 y 6 sin conectar</text>
+<text x="435" y="322" font-size="22" font-weight="650" text-anchor="end" fill="#102f47" >1   VDD</text>
+<text x="435" y="372" font-size="22" font-weight="650" text-anchor="end" fill="#102f47" >3   SDA</text>
+<text x="435" y="427" font-size="22" font-weight="650" text-anchor="end" fill="#102f47" >4   SCL</text>
+<text x="435" y="472" font-size="22" font-weight="650" text-anchor="end" fill="#102f47" >2   GND</text>
+<path d="M456 315H539V274" fill="none" stroke="#744ab0" stroke-width="3.6" />
+<path d="M526 274h26" fill="none" stroke="#744ab0" stroke-width="4" />
+<text x="539" y="263" font-size="23" font-weight="700" text-anchor="middle" fill="#744ab0" >3V3</text>
+<path d="M456 365L1020 365" fill="none" stroke="#00786e" stroke-width="3.6" />
+<path d="M456 420L1020 420" fill="none" stroke="#00786e" stroke-width="3.6" />
+<path d="M674 274L674 365" fill="none" stroke="#744ab0" stroke-width="3.2" />
+<path d="M661 274h26" fill="none" stroke="#744ab0" stroke-width="4" />
+<text x="674" y="263" font-size="23" font-weight="700" text-anchor="middle" fill="#744ab0" >3V3</text>
+<rect x="664" y="295.5" width="20" height="43" rx="0" fill="#ffffff" stroke="#102f47" stroke-width="3"/>
+<text x="696" y="311" font-size="19" font-weight="600" text-anchor="start" fill="#425e73" >R1</text>
+<text x="696" y="340" font-size="21" font-weight="650" text-anchor="start" fill="#102f47" >4,7 kΩ</text>
+<circle cx="674" cy="365" r="6" fill="#00786e" stroke="#00786e" stroke-width="0"/>
+<path d="M872 274V352C890 352 890 378 872 378V420" fill="none" stroke="#ffffff" stroke-width="10" />
+<path d="M872 274V352C890 352 890 378 872 378V420" fill="none" stroke="#744ab0" stroke-width="3.2" />
+<path d="M859 274h26" fill="none" stroke="#744ab0" stroke-width="4" />
+<text x="872" y="263" font-size="23" font-weight="700" text-anchor="middle" fill="#744ab0" >3V3</text>
+<rect x="862" y="295.5" width="20" height="43" rx="0" fill="#ffffff" stroke="#102f47" stroke-width="3"/>
+<text x="894" y="311" font-size="19" font-weight="600" text-anchor="start" fill="#425e73" >R2</text>
+<text x="894" y="340" font-size="21" font-weight="650" text-anchor="start" fill="#102f47" >4,7 kΩ</text>
+<circle cx="872" cy="420" r="6" fill="#00786e" stroke="#00786e" stroke-width="0"/>
+<path d="M456 465H498V483" fill="none" stroke="#475966" stroke-width="3.5" />
+<path d="M479 483h38 M486 491h24 M493 499h10" fill="none" stroke="#475966" stroke-width="3.3" />
+<circle cx="456" cy="315" r="5.4" fill="#ffffff" stroke="#744ab0" stroke-width="3"/>
+<circle cx="456" cy="365" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<circle cx="456" cy="420" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<circle cx="456" cy="465" r="5.4" fill="#ffffff" stroke="#475966" stroke-width="3"/>
+<text x="804" y="467" font-size="21" font-weight="550" text-anchor="middle" fill="#425e73" >100 kHz</text>
+</g>
+<g id="U2-1-Wire">
+<rect x="66" y="550" width="390" height="180" rx="7" fill="#f5f9fc" stroke="#102f47" stroke-width="2.7"/>
+<rect x="67.6" y="552" width="7" height="176" rx="0" fill="#00786e" stroke="none" stroke-width="0"/>
+<text x="90" y="590" font-size="24" font-weight="710" text-anchor="start" fill="#102f47" >U2   Sonda de agua</text>
+<text x="90" y="630" font-size="23" font-weight="650" text-anchor="start" fill="#00786e" >1-Wire</text>
+<text x="90" y="680" font-size="22" font-weight="600" text-anchor="start" fill="#425e73" >Tipo DS18B20</text>
+<text x="435" y="590" font-size="22" font-weight="650" text-anchor="end" fill="#102f47" >VDD</text>
+<text x="435" y="652" font-size="22" font-weight="650" text-anchor="end" fill="#102f47" >DQ</text>
+<text x="435" y="709" font-size="22" font-weight="650" text-anchor="end" fill="#102f47" >GND</text>
+<path d="M456 583H538V541" fill="none" stroke="#744ab0" stroke-width="3.5" />
+<path d="M525 541h26" fill="none" stroke="#744ab0" stroke-width="4" />
+<text x="538" y="530" font-size="23" font-weight="700" text-anchor="middle" fill="#744ab0" >3V3</text>
+<rect x="483" y="573" width="35" height="20" rx="0" fill="#ffffff" stroke="#102f47" stroke-width="3"/>
+<text x="554" y="590" font-size="20" font-weight="650" text-anchor="start" fill="#102f47" >R3   470 Ω *</text>
+<path d="M456 645L1020 645" fill="none" stroke="#00786e" stroke-width="3.5" />
+<path d="M721 541L721 645" fill="none" stroke="#744ab0" stroke-width="3.3" />
+<rect x="711" y="565" width="20" height="52" rx="0" fill="#ffffff" stroke="#102f47" stroke-width="3"/>
+<text x="743" y="585" font-size="19" font-weight="600" text-anchor="start" fill="#425e73" >R4</text>
+<text x="743" y="614" font-size="21" font-weight="650" text-anchor="start" fill="#102f47" >4,7 kΩ</text>
+<path d="M708 541h26" fill="none" stroke="#744ab0" stroke-width="4" />
+<text x="721" y="530" font-size="23" font-weight="700" text-anchor="middle" fill="#744ab0" >3V3</text>
+<circle cx="721" cy="645" r="6" fill="#00786e" stroke="#00786e" stroke-width="0"/>
+<rect x="866" y="635" width="78" height="20" rx="0" fill="#ffffff" stroke="#102f47" stroke-width="3"/>
+<text x="905" y="622" font-size="21" font-weight="600" text-anchor="middle" fill="#102f47" >R5   470 Ω</text>
+<path d="M456 702H539V726" fill="none" stroke="#475966" stroke-width="3.5" />
+<path d="M520 726h38 M527 734h24 M534 742h10" fill="none" stroke="#475966" stroke-width="3.3" />
+<text x="753" y="691" font-size="20" font-weight="550" text-anchor="middle" fill="#425e73" >Pull-up del lado de la sonda</text>
+<circle cx="456" cy="583" r="5.4" fill="#ffffff" stroke="#744ab0" stroke-width="3"/>
+<circle cx="456" cy="645" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<circle cx="456" cy="702" r="5.4" fill="#ffffff" stroke="#475966" stroke-width="3"/>
+</g>
+<g id="S1-level">
+<text x="280" y="774" font-size="25" font-weight="710" text-anchor="middle" fill="#102f47" >S1   Flotador</text>
+<path d="M82 810h26" fill="none" stroke="#1259b4" stroke-width="4" />
+<text x="95" y="799" font-size="23" font-weight="700" text-anchor="middle" fill="#1259b4" >+5 V</text>
+<path d="M95 810V824H220" fill="none" stroke="#1259b4" stroke-width="3.6" />
+<path d="M220 824L337 790" fill="none" stroke="#102f47" stroke-width="4.2" />
+<circle cx="220" cy="824" r="5.4" fill="#ffffff" stroke="#102f47" stroke-width="3"/>
+<path d="M355 824L539 824" fill="none" stroke="#00786e" stroke-width="3.6" />
+<path d="M539 824L1020 824" fill="none" stroke="#00786e" stroke-width="3.6" />
+<circle cx="355" cy="824" r="5.4" fill="#ffffff" stroke="#102f47" stroke-width="3"/>
+<rect x="499.5" y="814" width="79" height="20" rx="0" fill="#ffffff" stroke="#102f47" stroke-width="3"/>
+<text x="539" y="801" font-size="21" font-weight="600" text-anchor="middle" fill="#102f47" >R6   940 Ω</text>
+<path d="M803 824L803 903" fill="none" stroke="#475966" stroke-width="3.5" />
+<rect x="793" y="845" width="20" height="40" rx="0" fill="#ffffff" stroke="#102f47" stroke-width="3"/>
+<text x="825" y="859" font-size="19" font-weight="600" text-anchor="start" fill="#425e73" >R7</text>
+<text x="825" y="888" font-size="21" font-weight="650" text-anchor="start" fill="#102f47" >1,41 kΩ</text>
+<path d="M784 903h38 M791 911h24 M798 919h10" fill="none" stroke="#475966" stroke-width="3.3" />
+<circle cx="803" cy="824" r="6" fill="#00786e" stroke="#00786e" stroke-width="0"/>
+<text x="66" y="874" font-size="21" font-weight="600" text-anchor="start" fill="#102f47" >Abierto o cable roto   ·   ≈ 0 V (nivel suficiente)</text>
+<text x="66" y="909" font-size="22" font-weight="600" text-anchor="start" fill="#102f47" >Cerrado   ·   Nivel bajo, ≈ 3 V</text>
+</g>
+<g id="U3-ESP32">
+<rect x="1020" y="282" width="390" height="578" rx="9" fill="#eff5fb" stroke="#102f47" stroke-width="3.5"/>
+<rect x="1020" y="282" width="390" height="51" rx="7" fill="#102f47" stroke="#102f47" stroke-width="2"/>
+<text x="1215" y="317" font-size="24" font-weight="680" text-anchor="middle" fill="#ffffff" >U3     Placa ESP32</text>
+<path d="M1082 282L1082 266" fill="none" stroke="#744ab0" stroke-width="3.5" />
+<path d="M1069 266h26" fill="none" stroke="#744ab0" stroke-width="4" />
+<text x="1082" y="255" font-size="23" font-weight="700" text-anchor="middle" fill="#744ab0" >3V3</text>
+<path d="M1307 282L1307 266" fill="none" stroke="#102f47" stroke-width="3.5" />
+<path d="M1294 266h26" fill="none" stroke="#102f47" stroke-width="4" />
+<text x="1307" y="255" font-size="23" font-weight="700" text-anchor="middle" fill="#102f47" >USB</text>
+<circle cx="1307" cy="282" r="5.4" fill="#ffffff" stroke="#102f47" stroke-width="3"/>
+<circle cx="1082" cy="282" r="5.4" fill="#ffffff" stroke="#744ab0" stroke-width="3"/>
+<circle cx="1020" cy="365" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<text x="1043" y="373" font-size="24" font-weight="710" text-anchor="start" fill="#102f47" >GPIO21</text>
+<text x="1150" y="372" font-size="20" font-weight="600" text-anchor="start" fill="#00786e" >SDA</text>
+<circle cx="1020" cy="420" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<text x="1043" y="428" font-size="24" font-weight="710" text-anchor="start" fill="#102f47" >GPIO22</text>
+<text x="1150" y="427" font-size="20" font-weight="600" text-anchor="start" fill="#00786e" >SCL</text>
+<circle cx="1020" cy="645" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<text x="1043" y="653" font-size="24" font-weight="710" text-anchor="start" fill="#102f47" >GPIO33</text>
+<text x="1150" y="652" font-size="20" font-weight="600" text-anchor="start" fill="#00786e" >DQ</text>
+<circle cx="1020" cy="824" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<text x="1043" y="832" font-size="24" font-weight="710" text-anchor="start" fill="#102f47" >GPIO32</text>
+<text x="1150" y="831" font-size="20" font-weight="600" text-anchor="start" fill="#00786e" >S1</text>
+<circle cx="1410" cy="365" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<text x="1387" y="373" font-size="24" font-weight="710" text-anchor="end" fill="#102f47" >GPIO26</text>
+<text x="1280" y="372" font-size="20" font-weight="600" text-anchor="end" fill="#00786e" >K1</text>
+<circle cx="1410" cy="575" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<text x="1387" y="583" font-size="24" font-weight="710" text-anchor="end" fill="#102f47" >GPIO27</text>
+<text x="1280" y="582" font-size="20" font-weight="600" text-anchor="end" fill="#00786e" >K2</text>
+<circle cx="1410" cy="777" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<text x="1387" y="785" font-size="24" font-weight="710" text-anchor="end" fill="#102f47" >GPIO19</text>
+<text x="1280" y="784" font-size="20" font-weight="600" text-anchor="end" fill="#00786e" >K3</text>
+<path d="M1044 458L1384 458" fill="none" stroke="#bed0db" stroke-width="1.8" />
+<text x="1215" y="500" font-size="23" font-weight="650" text-anchor="middle" fill="#102f47" >WROOM-32E   ·   3,3 V</text>
+<text x="1215" y="534" font-size="22" font-weight="550" text-anchor="middle" fill="#425e73" >Wi-Fi   /   ThingsBoard</text>
+<path d="M1044 610L1384 610" fill="none" stroke="#bed0db" stroke-width="1.8" />
+<text x="1215" y="704" font-size="21" font-weight="550" text-anchor="middle" fill="#425e73" >GPIO18 libre</text>
+<path d="M1044 739L1384 739" fill="none" stroke="#bed0db" stroke-width="1.8" />
+<text x="1215" y="844" font-size="20" font-weight="700" text-anchor="middle" fill="#475966" >GND</text>
+<path d="M1215 860L1215 897" fill="none" stroke="#475966" stroke-width="3.6" />
+<circle cx="1215" cy="860" r="5.4" fill="#ffffff" stroke="#475966" stroke-width="3"/>
+<path d="M1196 897h38 M1203 905h24 M1210 913h10" fill="none" stroke="#475966" stroke-width="3.3" />
+</g>
+<g id="K1-driver">
+<path d="M1410 365L1814 365" fill="none" stroke="#00786e" stroke-width="3.8" />
+<circle cx="1410" cy="365" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<path d="M1600 365L1600 458" fill="none" stroke="#475966" stroke-width="3.3" />
+<rect x="1590" y="389.5" width="20" height="43" rx="0" fill="#ffffff" stroke="#102f47" stroke-width="3"/>
+<text x="1622" y="405" font-size="19" font-weight="600" text-anchor="start" fill="#425e73" >R8</text>
+<text x="1622" y="434" font-size="21" font-weight="650" text-anchor="start" fill="#102f47" >4,7 kΩ</text>
+<path d="M1581 458h38 M1588 466h24 M1595 474h10" fill="none" stroke="#475966" stroke-width="3.3" />
+<circle cx="1600" cy="365" r="6" fill="#00786e" stroke="#00786e" stroke-width="0"/>
+<text x="1522" y="350" font-size="20" font-weight="550" text-anchor="start" fill="#425e73" >Activo en alto</text>
+<rect x="1814" y="298" width="405" height="134" rx="7" fill="#f5f9fc" stroke="#102f47" stroke-width="2.7"/>
+<rect x="1815.6" y="300" width="7" height="130" rx="0" fill="#1259b4" stroke="none" stroke-width="0"/>
+<circle cx="1814" cy="365" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<text x="1833" y="373" font-size="23" font-weight="680" text-anchor="start" fill="#00786e" >S</text>
+<text x="2009" y="358" font-size="24" font-weight="710" text-anchor="middle" fill="#102f47" >K1    Bomba</text>
+<text x="2009" y="398" font-size="23" font-weight="550" text-anchor="middle" fill="#425e73" >Relé de 5 V</text>
+<text x="2200" y="342" font-size="27" font-weight="700" text-anchor="end" fill="#1259b4" >+</text>
+<text x="2200" y="410" font-size="27" font-weight="700" text-anchor="end" fill="#475966" >−</text>
+<path d="M2219 333H2290V300" fill="none" stroke="#1259b4" stroke-width="3.5" />
+<circle cx="2219" cy="333" r="5.4" fill="#ffffff" stroke="#1259b4" stroke-width="3"/>
+<path d="M2277 300h26" fill="none" stroke="#1259b4" stroke-width="4" />
+<text x="2290" y="289" font-size="23" font-weight="700" text-anchor="middle" fill="#1259b4" >+5 V</text>
+<path d="M2219 401H2265V425" fill="none" stroke="#475966" stroke-width="3.5" />
+<circle cx="2219" cy="401" r="5.4" fill="#ffffff" stroke="#475966" stroke-width="3"/>
+<path d="M2246 425h38 M2253 433h24 M2260 441h10" fill="none" stroke="#475966" stroke-width="3.3" />
+</g>
+<g id="K2-driver">
+<path d="M1410 575L1814 575" fill="none" stroke="#00786e" stroke-width="3.8" />
+<circle cx="1410" cy="575" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<path d="M1600 575L1600 668" fill="none" stroke="#475966" stroke-width="3.3" />
+<rect x="1590" y="599.5" width="20" height="43" rx="0" fill="#ffffff" stroke="#102f47" stroke-width="3"/>
+<text x="1622" y="615" font-size="19" font-weight="600" text-anchor="start" fill="#425e73" >R9</text>
+<text x="1622" y="644" font-size="21" font-weight="650" text-anchor="start" fill="#102f47" >4,7 kΩ</text>
+<path d="M1581 668h38 M1588 676h24 M1595 684h10" fill="none" stroke="#475966" stroke-width="3.3" />
+<circle cx="1600" cy="575" r="6" fill="#00786e" stroke="#00786e" stroke-width="0"/>
+<text x="1522" y="560" font-size="20" font-weight="550" text-anchor="start" fill="#425e73" >Activo en alto</text>
+<rect x="1814" y="508" width="405" height="134" rx="7" fill="#f5f9fc" stroke="#102f47" stroke-width="2.7"/>
+<rect x="1815.6" y="510" width="7" height="130" rx="0" fill="#1259b4" stroke="none" stroke-width="0"/>
+<circle cx="1814" cy="575" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<text x="1833" y="583" font-size="23" font-weight="680" text-anchor="start" fill="#00786e" >S</text>
+<text x="2009" y="568" font-size="24" font-weight="710" text-anchor="middle" fill="#102f47" >K2    Corte del Peltier</text>
+<text x="2009" y="608" font-size="23" font-weight="550" text-anchor="middle" fill="#425e73" >Relé de 5 V</text>
+<text x="2200" y="552" font-size="27" font-weight="700" text-anchor="end" fill="#1259b4" >+</text>
+<text x="2200" y="620" font-size="27" font-weight="700" text-anchor="end" fill="#475966" >−</text>
+<path d="M2219 543H2290V510" fill="none" stroke="#1259b4" stroke-width="3.5" />
+<circle cx="2219" cy="543" r="5.4" fill="#ffffff" stroke="#1259b4" stroke-width="3"/>
+<path d="M2277 510h26" fill="none" stroke="#1259b4" stroke-width="4" />
+<text x="2290" y="499" font-size="23" font-weight="700" text-anchor="middle" fill="#1259b4" >+5 V</text>
+<path d="M2219 611H2265V635" fill="none" stroke="#475966" stroke-width="3.5" />
+<circle cx="2219" cy="611" r="5.4" fill="#ffffff" stroke="#475966" stroke-width="3"/>
+<path d="M2246 635h38 M2253 643h24 M2260 651h10" fill="none" stroke="#475966" stroke-width="3.3" />
+</g>
+<g id="K3-driver">
+<path d="M1410 777H1814 M1660 777V832H1814" fill="none" stroke="#00786e" stroke-width="3.8" />
+<circle cx="1660" cy="777" r="6" fill="#00786e" stroke="#00786e" stroke-width="0"/>
+<circle cx="1410" cy="777" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<text x="1646" y="736" font-size="21" font-weight="620" text-anchor="middle" fill="#00786e" >GPIO19 común</text>
+<rect x="1814" y="722" width="405" height="159" rx="7" fill="#f5f9fc" stroke="#102f47" stroke-width="2.7"/>
+<rect x="1815.6" y="724" width="7" height="155" rx="0" fill="#1259b4" stroke="none" stroke-width="0"/>
+<circle cx="1814" cy="777" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<text x="1831" y="784" font-size="21" font-weight="680" text-anchor="start" fill="#00786e" >EN1</text>
+<circle cx="1814" cy="832" r="5.4" fill="#ffffff" stroke="#00786e" stroke-width="3"/>
+<text x="1831" y="839" font-size="21" font-weight="680" text-anchor="start" fill="#00786e" >EN2</text>
+<text x="2012" y="774" font-size="24" font-weight="700" text-anchor="middle" fill="#102f47" >K3   Pololu 2485</text>
+<text x="2012" y="813" font-size="22" font-weight="600" text-anchor="middle" fill="#425e73" >2 × SPDT</text>
+<text x="2012" y="852" font-size="22" font-weight="550" text-anchor="middle" fill="#425e73" >Inversión</text>
+<text x="2204" y="776" font-size="20" font-weight="700" text-anchor="end" fill="#1259b4" >VDD</text>
+<text x="2204" y="845" font-size="20" font-weight="700" text-anchor="end" fill="#475966" >GND</text>
+<path d="M2219 769H2290V738" fill="none" stroke="#1259b4" stroke-width="3.5" />
+<circle cx="2219" cy="769" r="5.4" fill="#ffffff" stroke="#1259b4" stroke-width="3"/>
+<path d="M2277 738h26" fill="none" stroke="#1259b4" stroke-width="4" />
+<text x="2290" y="727" font-size="23" font-weight="700" text-anchor="middle" fill="#1259b4" >+5 V</text>
+<path d="M2219 838H2290V875" fill="none" stroke="#475966" stroke-width="3.5" />
+<circle cx="2219" cy="838" r="5.4" fill="#ffffff" stroke="#475966" stroke-width="3"/>
+<path d="M2271 875h38 M2278 883h24 M2285 891h10" fill="none" stroke="#475966" stroke-width="3.3" />
+<text x="1470" y="881" font-size="21" font-weight="650" text-anchor="start" fill="#102f47" >0   Frío     /     1   Calor</text>
+</g>
+<path d="M62 945L2338 945" fill="none" stroke="#102f47" stroke-width="2.4" />
+<text x="62" y="991" font-size="22" font-weight="750" text-anchor="start" fill="#1259b4" >04</text>
+<text x="117" y="991" font-size="28" font-weight="720" text-anchor="start" fill="#102f47" >Bomba y ventilador</text>
+<text x="838" y="991" font-size="22" font-weight="750" text-anchor="start" fill="#1259b4" >05</text>
+<text x="893" y="991" font-size="28" font-weight="720" text-anchor="start" fill="#102f47" >Potencia e inversión del Peltier</text>
+<text x="2337" y="990" font-size="23" font-weight="650" text-anchor="end" fill="#425e73" >Contactos sin excitar</text>
+<path d="M62 1010L759 1010" fill="none" stroke="#bed0db" stroke-width="1.8" />
+<path d="M838 1010L2338 1010" fill="none" stroke="#bed0db" stroke-width="1.8" />
+<g id="K1-power">
+<path d="M84 1101h26" fill="none" stroke="#1259b4" stroke-width="4" />
+<text x="97" y="1090" font-size="23" font-weight="700" text-anchor="middle" fill="#1259b4" >+5 V</text>
+<path d="M97 1101V1135H251" fill="none" stroke="#1259b4" stroke-width="4.5" />
+<path d="M367 1175H551" fill="none" stroke="#899cac" stroke-width="4.5" />
+<text x="307" y="1056" font-size="25" font-weight="710" text-anchor="middle" fill="#102f47" >K1</text>
+<text x="261" y="1116" font-size="20" font-weight="650" text-anchor="end" fill="#102f47" >COM</text>
+<text x="367" y="1080" font-size="20" font-weight="650" text-anchor="middle" fill="#425e73" >NC</text>
+<text x="367" y="1211" font-size="20" font-weight="650" text-anchor="middle" fill="#102f47" >NO</text>
+<path d="M251 1135L367 1095" fill="none" stroke="#1259b4" stroke-width="4.6" />
+<path d="M367 1095L410 1095" fill="none" stroke="#1259b4" stroke-width="3" />
+<path d="M403 1088l14 14m0 -14l-14 14" fill="none" stroke="#425e73" stroke-width="3" />
+<circle cx="251" cy="1135" r="5.4" fill="#ffffff" stroke="#1259b4" stroke-width="3"/>
+<circle cx="367" cy="1095" r="5.4" fill="#ffffff" stroke="#1259b4" stroke-width="3"/>
+<circle cx="367" cy="1175" r="5.4" fill="#ffffff" stroke="#899cac" stroke-width="3"/>
+<circle cx="592" cy="1175" r="41" fill="#ffffff" stroke="#102f47" stroke-width="3.5"/>
+<text x="592" y="1186" font-size="34" font-weight="650" text-anchor="middle" fill="#102f47" >M</text>
+<text x="532" y="1160" font-size="24" font-weight="650" text-anchor="middle" fill="#899cac" >+</text>
+<text x="652" y="1160" font-size="24" font-weight="650" text-anchor="middle" fill="#475966" >−</text>
+<path d="M633 1175H724V1213" fill="none" stroke="#475966" stroke-width="4.2" />
+<path d="M705 1213h38 M712 1221h24 M719 1229h10" fill="none" stroke="#475966" stroke-width="3.3" />
+<text x="592" y="1097" font-size="23" font-weight="680" text-anchor="middle" fill="#102f47" >M1   Bomba</text>
+</g>
+<g id="fan-power">
+<path d="M84 1307h26" fill="none" stroke="#be451a" stroke-width="4" />
+<text x="97" y="1296" font-size="23" font-weight="700" text-anchor="middle" fill="#be451a" >+12 V</text>
+<path d="M97 1307V1342H551" fill="none" stroke="#be451a" stroke-width="4.5" />
+<circle cx="592" cy="1342" r="41" fill="#ffffff" stroke="#102f47" stroke-width="3.5"/>
+<text x="592" y="1353" font-size="34" font-weight="650" text-anchor="middle" fill="#102f47" >M</text>
+<text x="532" y="1327" font-size="24" font-weight="650" text-anchor="middle" fill="#be451a" >+</text>
+<text x="652" y="1327" font-size="24" font-weight="650" text-anchor="middle" fill="#475966" >−</text>
+<path d="M633 1342H724V1380" fill="none" stroke="#475966" stroke-width="4.2" />
+<path d="M705 1380h38 M712 1388h24 M719 1396h10" fill="none" stroke="#475966" stroke-width="3.3" />
+<text x="366" y="1307" font-size="24" font-weight="670" text-anchor="middle" fill="#102f47" >M2   Ventilador</text>
+<text x="319" y="1383" font-size="21" font-weight="560" text-anchor="middle" fill="#425e73" >Gira mientras haya 12 V</text>
+</g>
+<g id="key-off">
+<path d="M84 1247L137 1247" fill="none" stroke="#899cac" stroke-width="4.5" />
+<text x="155" y="1254" font-size="20" font-weight="600" text-anchor="start" fill="#425e73" >Gris claro · rama sin alimentación positiva</text>
+</g>
+<g id="K2-power">
+<path d="M868 1101h26" fill="none" stroke="#be451a" stroke-width="4" />
+<text x="881" y="1090" font-size="23" font-weight="700" text-anchor="middle" fill="#be451a" >+12 V</text>
+<path d="M881 1101V1135H1020" fill="none" stroke="#be451a" stroke-width="4.5" />
+<path d="M1136 1175H1290V1095H1588 M1290 1175V1350H1588" fill="none" stroke="#899cac" stroke-width="4.5" />
+<circle cx="1290" cy="1175" r="6" fill="#899cac" stroke="#899cac" stroke-width="0"/>
+<text x="1076" y="1056" font-size="25" font-weight="710" text-anchor="middle" fill="#102f47" >K2</text>
+<text x="1030" y="1116" font-size="20" font-weight="650" text-anchor="end" fill="#102f47" >COM</text>
+<text x="1136" y="1080" font-size="20" font-weight="650" text-anchor="middle" fill="#425e73" >NC</text>
+<text x="1136" y="1211" font-size="20" font-weight="650" text-anchor="middle" fill="#102f47" >NO</text>
+<path d="M1020 1135L1136 1095" fill="none" stroke="#be451a" stroke-width="4.6" />
+<path d="M1136 1095L1179 1095" fill="none" stroke="#be451a" stroke-width="3" />
+<path d="M1172 1088l14 14m0 -14l-14 14" fill="none" stroke="#425e73" stroke-width="3" />
+<circle cx="1020" cy="1135" r="5.4" fill="#ffffff" stroke="#be451a" stroke-width="3"/>
+<circle cx="1136" cy="1095" r="5.4" fill="#ffffff" stroke="#be451a" stroke-width="3"/>
+<circle cx="1136" cy="1175" r="5.4" fill="#ffffff" stroke="#899cac" stroke-width="3"/>
+<text x="1350" y="1064" font-size="21" font-weight="660" text-anchor="middle" fill="#425e73" >Positivo conmutado</text>
+<path d="M1588 1175H1422V1270H1588 M1422 1223H1376V1241" fill="none" stroke="#475966" stroke-width="4.2" />
+<circle cx="1422" cy="1223" r="6" fill="#475966" stroke="#475966" stroke-width="0"/>
+<path d="M1357 1241h38 M1364 1249h24 M1371 1257h10" fill="none" stroke="#475966" stroke-width="3.3" />
+<text x="1436" y="1318" font-size="20" font-weight="650" text-anchor="middle" fill="#475966" >0 V</text>
+</g>
+<g id="K3-contacts">
+<text x="1766" y="1054" font-size="23" font-weight="710" text-anchor="middle" fill="#102f47" >K3   ·   EN1 = EN2 = GPIO19</text>
+<path d="M1738 1135L1588 1095" fill="none" stroke="#899cac" stroke-width="4.8" />
+<circle cx="1588" cy="1095" r="5.4" fill="#ffffff" stroke="#899cac" stroke-width="3"/>
+<circle cx="1588" cy="1175" r="5.4" fill="#ffffff" stroke="#475966" stroke-width="3"/>
+<text x="1583" y="1081" font-size="21" font-weight="680" text-anchor="end" fill="#102f47" >NC1</text>
+<text x="1583" y="1207" font-size="21" font-weight="680" text-anchor="end" fill="#102f47" >NO1</text>
+<path d="M1738 1135L2061 1135" fill="none" stroke="#899cac" stroke-width="4.5" />
+<circle cx="1738" cy="1135" r="5.4" fill="#ffffff" stroke="#899cac" stroke-width="3"/>
+<text x="1750" y="1119" font-size="21" font-weight="680" text-anchor="start" fill="#102f47" >COM1</text>
+<text x="2035" y="1119" font-size="22" font-weight="650" text-anchor="end" fill="#102f47" >Negro</text>
+<path d="M1738 1310L1588 1270" fill="none" stroke="#475966" stroke-width="4.8" />
+<circle cx="1588" cy="1270" r="5.4" fill="#ffffff" stroke="#475966" stroke-width="3"/>
+<circle cx="1588" cy="1350" r="5.4" fill="#ffffff" stroke="#899cac" stroke-width="3"/>
+<text x="1583" y="1256" font-size="21" font-weight="680" text-anchor="end" fill="#102f47" >NC2</text>
+<text x="1583" y="1382" font-size="21" font-weight="680" text-anchor="end" fill="#102f47" >NO2</text>
+<path d="M1738 1310L2061 1310" fill="none" stroke="#475966" stroke-width="4.5" />
+<circle cx="1738" cy="1310" r="5.4" fill="#ffffff" stroke="#475966" stroke-width="3"/>
+<text x="1750" y="1294" font-size="21" font-weight="680" text-anchor="start" fill="#102f47" >COM2</text>
+<text x="2035" y="1294" font-size="22" font-weight="650" text-anchor="end" fill="#102f47" >Rojo</text>
+<rect x="2061" y="1062" width="272" height="312" rx="7" fill="#f5f9fc" stroke="#102f47" stroke-width="2.7"/>
+<rect x="2062.6" y="1064" width="7" height="308" rx="0" fill="#899cac" stroke="none" stroke-width="0"/>
+<circle cx="2061" cy="1135" r="5.4" fill="#ffffff" stroke="#102f47" stroke-width="3"/>
+<circle cx="2061" cy="1310" r="5.4" fill="#ffffff" stroke="#102f47" stroke-width="3"/>
+<text x="2197" y="1130" font-size="30" font-weight="750" text-anchor="middle" fill="#102f47" >TEC1</text>
+<text x="2197" y="1180" font-size="30" font-weight="650" text-anchor="middle" fill="#102f47" >Peltier</text>
+<text x="2197" y="1227" font-size="24" font-weight="550" text-anchor="middle" fill="#425e73" >12 V CC</text>
+<path d="M2084 1254L2308 1254" fill="none" stroke="#bed0db" stroke-width="1.8" />
+<text x="2197" y="1300" font-size="21" font-weight="700" text-anchor="middle" fill="#102f47" >Polaridad reversible</text>
+</g>
+<path d="M62 1418L2338 1418" fill="none" stroke="#102f47" stroke-width="2.4" />
+<g id="states">
+<rect x="62" y="1443" width="1290" height="46" rx="0" fill="#e7eff5" stroke="none" stroke-width="0"/>
+<text x="91" y="1475" font-size="21" font-weight="700" text-anchor="start" fill="#102f47" >Estado</text>
+<text x="463" y="1475" font-size="21" font-weight="700" text-anchor="middle" fill="#102f47" >GPIO26</text>
+<text x="623" y="1475" font-size="21" font-weight="700" text-anchor="middle" fill="#102f47" >GPIO27</text>
+<text x="783" y="1475" font-size="21" font-weight="700" text-anchor="middle" fill="#102f47" >GPIO19</text>
+<text x="1000" y="1475" font-size="21" font-weight="700" text-anchor="middle" fill="#102f47" >COM1 negro</text>
+<text x="1232" y="1475" font-size="21" font-weight="700" text-anchor="middle" fill="#102f47" >COM2 rojo</text>
+<text x="91" y="1519" font-size="22" font-weight="650" text-anchor="start" fill="#102f47" >Parada</text>
+<text x="463" y="1519" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >0</text>
+<text x="623" y="1519" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >0</text>
+<text x="783" y="1519" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >0 / 1</text>
+<text x="1000" y="1519" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >—</text>
+<text x="1232" y="1519" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >—</text>
+<path d="M62 1533L1352 1533" fill="none" stroke="#bed0db" stroke-width="1.8" />
+<text x="91" y="1563" font-size="22" font-weight="650" text-anchor="start" fill="#102f47" >Solo bomba</text>
+<text x="463" y="1563" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >1</text>
+<text x="623" y="1563" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >0</text>
+<text x="783" y="1563" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >0 / 1</text>
+<text x="1000" y="1563" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >—</text>
+<text x="1232" y="1563" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >—</text>
+<path d="M62 1577L1352 1577" fill="none" stroke="#bed0db" stroke-width="1.8" />
+<text x="91" y="1607" font-size="22" font-weight="650" text-anchor="start" fill="#1259b4" >Refrigeración</text>
+<text x="463" y="1607" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >1</text>
+<text x="623" y="1607" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >1</text>
+<text x="783" y="1607" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >0</text>
+<text x="1000" y="1607" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >+12 V</text>
+<text x="1232" y="1607" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >0 V</text>
+<path d="M62 1621L1352 1621" fill="none" stroke="#bed0db" stroke-width="1.8" />
+<text x="91" y="1651" font-size="22" font-weight="650" text-anchor="start" fill="#be451a" >Calefacción</text>
+<text x="463" y="1651" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >1</text>
+<text x="623" y="1651" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >1</text>
+<text x="783" y="1651" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >1</text>
+<text x="1000" y="1651" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >0 V</text>
+<text x="1232" y="1651" font-size="22" font-weight="600" text-anchor="middle" fill="#102f47" >+12 V</text>
+<path d="M62 1665L1352 1665" fill="none" stroke="#bed0db" stroke-width="1.8" />
+</g>
+<g id="notes">
+<text x="1406" y="1466" font-size="21" font-weight="720" text-anchor="start" fill="#1259b4" >GND</text>
+<text x="1499" y="1466" font-size="21" font-weight="530" text-anchor="start" fill="#102f47" >Masa común. Los retornos de potencia van al banco.</text>
+<text x="1499" y="1495" font-size="21" font-weight="530" text-anchor="start" fill="#102f47" >El ESP32 se alimenta por USB. Cada 4,7 kΩ equivale a 10 × 470 Ω.</text>
+<text x="1406" y="1546" font-size="21" font-weight="720" text-anchor="start" fill="#be451a" >R3 *</text>
+<text x="1499" y="1546" font-size="21" font-weight="530" text-anchor="start" fill="#102f47" >Montaje de ensayo. A 1 mA, la tensión de la sonda sería de 2,83 V.</text>
+<text x="1499" y="1575" font-size="21" font-weight="530" text-anchor="start" fill="#102f47" >El DS18B20 requiere VDD ≥ 3,0 V y VPU ≤ VDD.</text>
+<text x="1406" y="1626" font-size="21" font-weight="720" text-anchor="start" fill="#1259b4" >K2</text>
+<text x="1499" y="1626" font-size="21" font-weight="530" text-anchor="start" fill="#102f47" >Con COM–NO abierto, el Peltier queda sin alimentación (—).</text>
+<text x="1499" y="1655" font-size="21" font-weight="530" text-anchor="start" fill="#102f47" >No se muestran el fusible ni el corte térmico independiente.</text>
+</g>
+</svg>
